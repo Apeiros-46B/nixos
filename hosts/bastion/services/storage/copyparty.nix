@@ -112,7 +112,8 @@ in {
 			og = true;
 			og-ua = "(Discord|Twitter|Slack)bot";
 			og-site = domain;
-			theme = 3;
+			theme = 7;
+			localtime = true;
 		};
 		accounts = {
 			inbox.passwordFile = "${config.sops.secrets.copyparty-inbox-password.path}";
@@ -125,7 +126,7 @@ in {
 		volumes = {
 			# lo user needs lowercase a on all volumes to see metrics
 			"/media" = {
-				path = "/mnt/media";
+				path = "/mnt/media/library";
 				access = {
 					r = [ "lan" "media" ];
 					A = [ "admin" ];
@@ -136,6 +137,26 @@ in {
 					opds = true;
 					opds_exts = [];
 					scan = 300; # syncthing, suwayomi, etc
+				};
+			};
+			# for temporary symlink /mnt/media/library/music -> /mnt/media/music to work
+			"/music" = {
+				path = "/mnt/media/music";
+				access = {
+					r = [ "lan" "media" ];
+					A = [ "admin" ];
+					a = [ "lo" ];
+				};
+				flags = {
+					e2ts = true;
+					scan = 300;
+				};
+			};
+			"/notes" = {
+				path = "/mnt/nas/notes";
+				access = {
+					"ra." = [ "admin" ];
+					a     = [ "lo" ];
 				};
 			};
 			"/annex" = {
@@ -196,13 +217,11 @@ in {
 		};
 	};
 
-	services.prometheus.scrapeConfigs = [
-		{
-			job_name = "copyparty";
-			metrics_path = "/.cpr/metrics";
-			static_configs = [{
-				targets = [ "localhost:${toString port}" ];
-			}];
-		}
-	];
+	services.prometheus.scrapeConfigs = [{
+		job_name = "copyparty";
+		metrics_path = "/.cpr/metrics";
+		static_configs = [{
+			targets = [ "localhost:${toString port}" ];
+		}];
+	}];
 }

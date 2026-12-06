@@ -3,27 +3,31 @@
 {
 	imports = [ inputs.shimmie2.nixosModules.default ];
 
-	# sops.secrets.shimmie-env = {
-	# 	sopsFile = ./Secrets.yaml;
-	# 	owner = "shimmie";
-	# 	group = "shimmie";
-	# 	mode = "0400";
-	# };
+	sops.secrets.shimmie-env = {
+		sopsFile = ./Secrets.yaml;
+		owner = "shimmie";
+		group = "shimmie";
+		mode = "0400";
+	};
+
+	systemd.tmpfiles.rules = [
+		"a+ /mnt/nas - - - - u:nginx:--x"
+	];
 
 	services.shimmie = {
-		enable = false;
+		enable = true;
 		stateDir = "/var/lib/shimmie2";
 		dataDir = "/mnt/nas/shimmie2";
 		dbPath = "/mnt/nas/shimmie2/shimmie.db";
 		envFile = config.sops.secrets.shimmie-env.path;
-		port = 9000;
+		port = 9002;
 
 		extensions = [
-			"approval" "auto_tagger" "autocomplete" "blocks" "bulk_add" "bulk_add_csv"
-			"custom_html_headers" "favorites" "handle_video" "home" "image_view_counter"
-			"link_image" "log_console" "notes" "pools" "post_titles" "private_image"
-			"random_list" "source_history" "tag_categories" "tag_history" "tag_tools"
-			"trash"
+			"approval" "auto_tagger" "autocomplete" "blocks" "bulk_actions" "bulk_add"
+			"bulk_add_csv" "custom_html_headers" "favorites" "handle_video" "home"
+			"image_view_counter" "link_image" "log_console" "notes" "pools" "post_titles"
+			"random_list" "rating" "source_history" "tag_categories" "tag_history"
+			"tag_tools" "trash" "zoom_to_fit"
 		];
 
 		seedSql = [

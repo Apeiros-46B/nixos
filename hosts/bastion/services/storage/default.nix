@@ -15,12 +15,13 @@
 		nas.members = [
 			"root"
 			"copyparty"
-			"syncthing"
 			"immich"
+			"silverbullet"
 			"shimmie"
+			"syncthing"
 		];
 		media.members = [
-			# TODO: suwayomi, kavita, jellyfin
+			# TODO: reconcile with nixarr, this might not be necessary anymore
 			"root"
 			"copyparty"
 			"syncthing"
@@ -54,6 +55,11 @@
 			user = "syncthing";
 			group = "syncthing";
 			mode = "2770";
+		};
+		"/mnt/nas/notes".d = {
+			user = "silverbullet";
+			group = "copyparty";
+			mode = "0750";
 		};
 		"/mnt/nas/annex".d = {
 			user = "copyparty";

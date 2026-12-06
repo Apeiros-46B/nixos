@@ -1,4 +1,4 @@
-{ config, lib, globals, ... }:
+{ config, lib, pkgs, globals, ... }:
 
 let
 	port = 8001;
@@ -18,8 +18,10 @@ in {
 		restartUnits = [ "plausible.service" ];
 	};
 
+	# TODO: this thing uses way too much CPU
+	services.clickhouse.package = lib.mkForce pkgs.clickhouse;
 	services.plausible = {
-		enable = true; # TODO: this thing uses way too much CPU
+		enable = true;
 		server = {
 			port = port;
 			listenAddress = "127.0.0.1";

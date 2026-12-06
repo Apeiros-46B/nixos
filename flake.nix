@@ -1,7 +1,7 @@
 # TODO: when to use inputs.*.follows?
 {
 	inputs = {
-		nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+		nixpkgs.url = "github:NixOS/nixpkgs/44a91898084f";
 		chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 		home-manager = {
 			url = "github:nix-community/home-manager";

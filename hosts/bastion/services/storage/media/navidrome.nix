@@ -64,9 +64,10 @@ in {
 			Agents = "";
 			MusicFolder = lossyDir;
 			EnableArtworkUpload = false;
-			EnableExternalServices = false;
+			EnableExternalServices = true;
 			EnableUserRegistration = false;
 			EnableUserEditing = false;
+			EnableScrobbleHistory = true;
 			FFmpegPath = "${pkgs.ffmpeg}/bin/ffmpeg";
 			Scanner.ArtistJoiner = ", ";
 			Subsonic.ArtistParticipations = true;
@@ -75,6 +76,11 @@ in {
 				MetricsPath = "/metrics";
 				# password set by env file
 			};
+			LastFM = {
+				Enabled = true;
+				ScrobbleFirstArtistOnly = true;
+			};
+			ListenBrainz.Enabled = true;
 		};
 	};
 

@@ -94,7 +94,6 @@ in {
 			"thermal_zone"
 			"nvme"
 			"pressure"
-			"systemd"
 		];
 		extraFlags = [
 			"--collector.disable-defaults"
