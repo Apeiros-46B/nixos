@@ -21,13 +21,14 @@
 		(quodlibet-full.overrideAttrs (oldAttrs: {
 			version = "patched-2026-10-27-eac8272";
 			src = fetchFromGitHub {
-				owner = "quodlibet";
+				owner = "Apeiros-46B";
 				repo = "quodlibet";
-				rev = "eac82723b2ee257e8fa8e8e646e32f7ee3dbb319";
-				hash = "sha256-dWSzhSYhNuy0l3WSJto103C1n+DWYMoIyd1B3xA2UM0=";
+				rev = "3fe0b88d1fb9c9639fb309160de396919caaf0b4";
+				hash = "sha256-fsevjPF2C1evFo/9zSoVIFMYczXB226eUJnwn6KO3kE=";
 			};
 			postInstall = "ln -s quodlibet-cmd $out/bin/quodlibet";
 		}))
+		picard
 
 		imv
 

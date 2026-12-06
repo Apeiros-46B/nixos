@@ -17,9 +17,7 @@ in {
 
 	hm.programs.firefox = {
 		enable = true;
-		package = pkgs.wrapFirefox (pkgs.firefox-unwrapped.override {
-			pipewireSupport = true;
-		}) {};
+		package = pkgs.firefox;
 		configPath = "${globals.dir.cfg}/mozilla/firefox";
 
 		nativeMessagingHosts = with pkgs; [

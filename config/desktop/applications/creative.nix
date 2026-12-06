@@ -14,7 +14,7 @@
 		aseprite
 		krita
 		godot
-		blender
+		#blender
 	];
 
 	programs.septabee = {

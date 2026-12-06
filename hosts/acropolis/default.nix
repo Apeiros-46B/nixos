@@ -1,7 +1,10 @@
 { inputs, lib, pkgs, globals, ... }:
 
 {
-	imports = [ inputs.chaotic.nixosModules.default ];
+	imports = [
+		inputs.chaotic.nixosModules.default
+		./binary_cache.nix
+	];
 
 	boot.kernelPackages = pkgs.linuxPackages_cachyos;
 	boot.loader.systemd-boot.enable = true;

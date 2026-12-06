@@ -10,7 +10,7 @@
 
 	hm.home.packages = with pkgs; [
 		#mindustry-wayland
-		vintagestory
+		#vintagestory
 		osu-lazer-bin
 	];
 }

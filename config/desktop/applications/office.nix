@@ -7,7 +7,7 @@
 	};
 
 	hm.home.packages = with pkgs; [
-		libreoffice-still
+		libreoffice-stable
 		hunspell
 		hunspellDicts.en_CA-large
 		pandoc

@@ -9,7 +9,6 @@
 		./rproxy.nix
 		./shimmie.nix
 		./tbots.nix
-		./wawa.nix
 		./widevine.nix
 	];
 }

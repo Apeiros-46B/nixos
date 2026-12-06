@@ -1,4 +1,4 @@
-{ inputs, lib, pkgs, system, functions, ... }:
+{ lib, pkgs, functions, ... }:
 
 functions.linkImpure "nvim" {
 	xdg.mime.defaultApplications = {
@@ -16,8 +16,6 @@ functions.linkImpure "nvim" {
 	};
 
 	hm.home.packages = with pkgs; [
-		inputs.treesitter.packages.${system}.cli
-
 		nil # make nix language server available system-wide
 		gcc
 		gnumake
