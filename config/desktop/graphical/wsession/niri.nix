@@ -55,15 +55,22 @@
 			in {
 				"Mod+Escape".action = toggle-keyboard-shortcuts-inhibit;
 				"Mod+Tab".action = toggle-overview;
-				"Mod+Shift+B".action = show-hotkey-overlay;
 				"Mod+Shift+Q".action = spawn "swaylock";
 				"Ctrl+Alt+Delete".action = quit;
 				"Ctrl+Shift+Delete".action = power-off-monitors;
-				"Ctrl+Shift+Escape" = no-repeat (spawn "foot" "-e" "btop");
-				"Mod+Return" = no-repeat (spawn "foot");
 
-				"Mod+Space" = no-repeat (vici "open");
-				"Mod+Shift+E" = no-repeat (vici "vicinae://extensions/vicinae/core/search-emojis");
+				"Ctrl+Shift+Escape" = no-repeat (spawn "foot" "-e" "btop");
+				"Mod+Return"        = no-repeat (spawn "foot");
+
+				"Mod+Space"   = no-repeat (vici "open");
+				"Mod+Shift+T" = no-repeat (vici "vicinae://launch/core/search-tray");
+				"Mod+Shift+E" = no-repeat (vici "vicinae://launch/core/search-emojis");
+				"Mod+Shift+W" = no-repeat (vici "vicinae://launch/wm/switch-windows");
+				"Mod+Shift+V" = no-repeat (vici "vicinae://launch/browser-extension/browse-tabs");
+				"Mod+Shift+B" = no-repeat (vici "vicinae://launch/browser-extension/browse-bookmarks");
+				"Mod+Shift+N" = no-repeat (vici "vicinae://launch/browser-extension/browse-history");
+				"Mod+Shift+D" = no-repeat (vici "vicinae://launch/files/search");
+				"Mod+V"       = no-repeat (vici "vicinae://launch/clipboard/history");
 
 				"Mod+E" = no-repeat (spawn "emacsclient" "-a" "" "-c");
 				"Mod+Shift+S" = no-repeat (sh ''grim -g "$(slurp)" - | wl-copy'');
