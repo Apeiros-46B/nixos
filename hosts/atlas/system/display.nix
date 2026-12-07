@@ -9,6 +9,9 @@
 	services.xserver.videoDrivers = [ "nvidia" ];
 	users.users.${globals.user}.extraGroups = [ "video" "render" ];
 
+	systemd.services.display-manager.environment.LD_LIBRARY_PATH =
+		"/run/opengl-driver/lib";
+
 	hardware = {
 		graphics = {
 			enable = true;

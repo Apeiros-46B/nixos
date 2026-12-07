@@ -5,6 +5,7 @@
 		enable = true;
 		user = globals.user;
 		dataDir = globals.dir.vm;
+		x11Display = 1;
 		waylandDisplay = 1;
 		packages = [
 			"tree"
