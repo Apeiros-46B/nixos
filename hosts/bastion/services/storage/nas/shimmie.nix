@@ -15,7 +15,7 @@
 	];
 
 	services.shimmie = {
-		enable = true;
+		enable = false;
 		stateDir = "/var/lib/shimmie2";
 		dataDir = "/mnt/nas/shimmie2";
 		dbPath = "/mnt/nas/shimmie2/shimmie.db";

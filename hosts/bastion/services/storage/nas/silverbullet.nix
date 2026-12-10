@@ -3,10 +3,10 @@
 let
 	port = 5000;
 	sbPkg = pkgs.silverbullet.overrideAttrs (_: _: rec {
-		version = "2.12.0";
+		version = "3.0.1";
 		src = pkgs.fetchzip {
 			url = "https://github.com/silverbulletmd/silverbullet/releases/download/${version}/silverbullet-server-linux-x86_64.zip";
-			hash = "sha256-1DYIVg/ZpOuINrfr+9ymqT0w7CZ/msS20Zzf0w17Bgs=";
+			hash = "sha256-xoDcTfbBKP1OevKn2k+w/19Luf/biya2fDz87Dwygiw=";
 			stripRoot = false;
 		};
 

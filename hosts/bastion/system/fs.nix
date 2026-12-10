@@ -8,7 +8,6 @@
 		initrd = {
 			supportedFilesystems = [ "zfs" ];
 			kernelModules = [ "zfs" ];
-			systemd.enable = true;
 		};
 		zfs = {
 			forceImportAll = false;
