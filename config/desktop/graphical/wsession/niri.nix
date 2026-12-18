@@ -188,7 +188,8 @@
 				{
 					matches = [
 						{ app-id = "^imv$"; }
-						{ app-id = "^.blueman-manager-wrapped$"; }
+						{ app-id = "^blueman-manager$"; }
+						{ app-id = "^nm-connection-editor$"; }
 						{ app-id = "^Thunar$"; title = "^File Operation Progress$"; }
 						{ app-id = "^Thunar$"; title = "^Rename \".*\"$"; }
 						{ app-id = "^firefox$"; title = "^Picture-in-Picture$"; }
@@ -206,7 +207,10 @@
 			];
 			layer-rules = [
 				{
-					matches = [{ namespace = "^vicinae$"; }];
+					matches = [
+						{ namespace = "^vicinae$"; }
+						{ namespace = "^quickshell$"; }
+					];
 					shadow.enable = true;
 				}
 				{
@@ -221,10 +225,10 @@
 				background-color = "transparent";
 				shadow = {
 					enable = true;
-					color = "#00000040";
+					color = "#00000020";
 					offset.y = 0;
-					softness = 24;
-					spread = 0;
+					softness = 32;
+					spread = 4;
 				};
 				insert-hint = {
 					enable = true;
@@ -280,23 +284,29 @@
 			];
 		};
 
-		# terrible hack since upstream doesn't support on-xdg-activate yet
-		# programs.niri.config =
-		# 	options.programs.niri.config.default
-		# 	++ [
-		# 		{
-		# 			name = "window-rule";
-		# 			children = [
-		# 				{
-		# 					name = "match";
-		# 					properties.app-id = "^helium$";
-		# 				}
-		# 				{
-		# 					name = "on-xdg-activate";
-		# 					arguments = [ "ignore" ];
-		# 				}
-		# 			];
-		# 		}
-		# 	];
+		# background blur and on-xdg-activate
+		# not exposed as native options by niri-flake yet
+		programs.niri.config = let
+			inherit (inputs.niri.lib.kdl) plain leaf;
+		in options.programs.niri.config.default ++ [
+			(plain "blur" [
+				(leaf "passes" 3)
+				(leaf "offset" 8.0)
+				(leaf "noise" 0.5)
+			])
+			(plain "window-rule" [
+				(leaf "match" { is-active = false; })
+				(leaf "exclude" { app-id = "^helium$"; })
+				(leaf "opacity" 0.8)
+				(plain "background-effect" [
+					(leaf "blur" true)
+					(leaf "xray" true)
+				])
+			])
+			(plain "window-rule" [
+				(leaf "match" { app-id = "^helium$"; })
+				(leaf "on-xdg-activate" "ignore")
+			])
+		];
 	};
 }

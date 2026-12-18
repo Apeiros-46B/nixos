@@ -14,7 +14,14 @@
 		treesitter.url = "github:tree-sitter/tree-sitter";
 		helium.url = "github:oxcl/nix-flake-helium-browser";
 		nvim.url = "github:nix-community/neovim-nightly-overlay";
-		niri.url = "github:bugeats/niri-flake";
+		niri = {
+			url = "github:bugeats/niri-flake";
+			# first rev with on-xdg-activate window rule
+			inputs.niri-unstable = {
+				url = "github:niri-wm/niri/e9b215fef4b11ad36776553fb8bd45118ef03b03";
+				flake = false;
+			};
+		};
 		f2k.url = "github:fortuneteller2k/nixpkgs-f2k";
 		st.url = "github:Apeiros-46B/st";
 
