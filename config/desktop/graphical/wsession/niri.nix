@@ -206,6 +206,10 @@
 			];
 			layer-rules = [
 				{
+					matches = [{ namespace = "^vicinae$"; }];
+					shadow.enable = true;
+				}
+				{
 					matches = [{ namespace = "^awww-daemon$"; }];
 					place-within-backdrop = true;
 				}
