@@ -6,6 +6,7 @@ let
 		pragma Singleton
 		import QtQml
 		QtObject {
+			readonly property bool dark: ${if theme.dark then "true" else "false"}
 			${builtins.concatStringsSep "\n" (
 				pkgs.lib.mapAttrsToList (k: v:
 					"readonly property string ${k}: \"${v}\""

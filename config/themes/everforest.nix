@@ -18,6 +18,9 @@ rec {
 		bgBlue   = "3c4e51"; # nonstandard
 		bgYellow = "4a4940";
 
+		low1 = "2b3339";
+		low2 = "4c555b";
+
 		fg0 = "d3c6aa";
 		fg1 = "d3c6aa";
 		fg2 = "d3c6aa";
