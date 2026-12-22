@@ -33,7 +33,16 @@ in {
   };
 
 	hm.gtk = let
-		oomox = pkgs.oomoxFull;
+		papirusVariant = if theme.dark then "Papirus-Dark" else "Papirus-Light";
+		iconThemeName = "${theme.name}-icons";
+		recoloredPapirus = pkgs.runCommand iconThemeName {
+			nativeBuildInputs = [ pkgs.python3 ];
+			palette = builtins.toJSON theme.colors;
+		} ''
+			mkdir -p "$out/share/icons"
+			ln -s ${pkgs.papirus-icon-theme}/share/icons/* "$out/share/icons/"
+			python3 ${./recolor-papirus.py} "${pkgs.papirus-icon-theme}/share/icons/${papirusVariant}" "$out/share/icons/${iconThemeName}"
+		'';
 		darkBool = if theme.dark then "True" else "False";
 		themeDef = with theme.colors; pkgs.writeText "${theme.name}.theme" ''
 			ACCENT_BG=${bgBlue}
@@ -118,8 +127,8 @@ in {
 			size = 11;
 		};
 		iconTheme = {
-			name = if theme.dark then "Papirus-Dark" else "Papirus-Light";
-			package = pkgs.papirus-icon-theme;
+			name = iconThemeName;
+			package = recoloredPapirus;
 		};
 		theme = {
 			name = gtkThemeName;
