@@ -9,7 +9,7 @@ also login to tailscale and bring it up
 
 ## sops
 
-- as `apeiros` user on desktop and `config` on server: create `~/.config/sops/age` mode `0700`, then `age-keygen -o ~/.config/sops/age/keys.txt`
+- as `apeiros` user on desktop and `dev` on server: create `~/.config/sops/age` mode `0700`, then `age-keygen -o ~/.config/sops/age/keys.txt`
 - if setting up from installer, write key to `/mnt/home/USER/.config/sops/age/keys.txt` before first activation. after reboot, chown it back to USER (might be root)
 - add new public key and yaml alias to .sops.yaml
 - add same alias to recipient lists for `config/common/` and either `config/server/`, `config/desktop/`
@@ -17,10 +17,10 @@ also login to tailscale and bring it up
 
 ## server config checkout
 
-- after first build from `/etc/nixos` creates the `config` user, generate deploy key:
+- after first build from `/etc/nixos` creates the `dev` user, generate deploy key:
 
 ```sh
-config
+dev
 install -d -m 0700 ~/.ssh
 ssh-keygen -t ed25519 -f ~/.ssh/nixos_deploy -C "$(hostname).nixos"
 cat ~/.ssh/nixos_deploy.pub
@@ -35,12 +35,12 @@ git clone --recurse-submodules \
   git@github.com:Apeiros-46B/nixos.git "$HOME/nixos"
 ```
 
-- root `rebuild` might report dubious ownership, run `sudo -H git config --global --add safe.directory /home/config/nixos`.
+- root `rebuild` might report dubious ownership, run `sudo -H git config --global --add safe.directory /home/dev/nixos`.
 
 # tmp age key root->user and rotate + migrate SOPS files
 
 - keep old key (`/root/.config/sops/age/keys.txt`) until the migration done
-- gen new key, owner=apeiros/config depending desktop/server
+- gen new key, owner=apeiros/dev depending desktop/server
 
 ```sh
 owner=apeiros
@@ -57,7 +57,7 @@ sudo -H -u "$owner" age-keygen -y "$key"
 case "$(hostname)" in
   acropolis) owner=apeiros; scopes=(hosts/acropolis) ;;
   atlas) owner=apeiros; scopes=(config/common config/desktop) ;;
-  bastion) owner=config; scopes=(hosts/bastion) ;;
+  bastion) owner=dev; scopes=(hosts/bastion) ;;
   *) exit 1 ;;
 esac
 
@@ -73,24 +73,24 @@ sudo -v && find "${scopes[@]}" -type f -name Secrets.yaml -exec sh -eu -c '
 ' sh "$owner" {} +
 ```
 
-rotation for existing servers where config has no sudo, run from root term after syncing new .sops.yaml with matching config key
+rotation for existing servers where dev has no sudo, run from root term after syncing new .sops.yaml with matching config key
 
 ```bash
 sudo -H bash -eu <<'BASH'
-cd /home/config/nixos
-runuser -u config -- test -r /home/config/.config/sops/age/keys.txt
+cd /home/dev/nixos
+runuser -u dev -- test -r /home/dev/.config/sops/age/keys.txt
 find hosts/bastion -type f -name Secrets.yaml -exec sh -eu -c '
   old_key=/root/.config/sops/age/keys.txt
-  new_key=/home/config/.config/sops/age/keys.txt
+  new_key=/home/dev/.config/sops/age/keys.txt
   for file do
     key=$old_key
     if SOPS_AGE_KEY_FILE="$new_key" sops decrypt "$file" >/dev/null 2>&1; then
       key=$new_key
     fi
     SOPS_AGE_KEY_FILE="$key" sops updatekeys --yes "$file"
-    chown "config:$(id -gn config)" "$file"
-    runuser -u config -- env SOPS_AGE_KEY_FILE="$new_key" sops rotate --in-place "$file"
-    runuser -u config -- env SOPS_AGE_KEY_FILE="$new_key" sops decrypt "$file" >/dev/null
+    chown "dev:$(id -gn dev)" "$file"
+    runuser -u dev -- env SOPS_AGE_KEY_FILE="$new_key" sops rotate --in-place "$file"
+    runuser -u dev -- env SOPS_AGE_KEY_FILE="$new_key" sops decrypt "$file" >/dev/null
   done
 ' sh {} +
 BASH
