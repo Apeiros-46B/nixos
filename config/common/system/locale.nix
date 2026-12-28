@@ -1,7 +1,7 @@
 { lib, ... }:
 
 {
-	time.timeZone = "America/Toronto";
+	time.timeZone = "America/Vancouver";
 	# time.timeZone = lib.mkForce null;
 	i18n.defaultLocale = "en_US.UTF-8";
 	environment.variables.LC_COLLATE = "C";

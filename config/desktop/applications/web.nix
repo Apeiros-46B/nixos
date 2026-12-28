@@ -12,7 +12,6 @@ let
 in {
 	programs.widevine-cdm = {
 		enable = true;
-		# TODO: link vicinae to helium, native messaging hosts stuff
 		browsers = with pkgs; [ ungoogled-chromium helium ];
 	};
 

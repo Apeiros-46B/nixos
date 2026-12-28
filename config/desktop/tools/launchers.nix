@@ -1,33 +1,90 @@
-{ pkgs, theme, globals, ... }:
+{ lib, pkgs, theme, globals, ... }:
 
-{
-	# NEW MACHINE: need to add this to "imports": [] in the main vicinae settings manually
-	hm.home.file."${globals.dir.cfg}/vicinae/settings-extra.json".text = ''
-		{
-			"$schema": "https://vicinae.com/schemas/config.json",
-			"font": {
-				"normal": {
-					"family": "${theme.font.sans}"
-				}
-			},
-			"theme": {
-				"dark": {
-					"name": "system",
-					"icon_theme": "Default"
-				}
-			},
-			"launcher_window": {
-				"client_side_decorations": {
-					"enabled": false
-				},
-				"material": "none"
-			}
-		}
-	'';
-
+let disableEntrypoints = names: lib.genAttrs names (_: { enabled = false; }); in {
 	hm.programs.vicinae = {
 		enable = true;
+		package = pkgs.vicinae.overrideAttrs (old: {
+			patches = (old.patches or []) ++ [ ./vicinae-flat-icons.patch ];
+		});
+
 		systemd.enable = true;
+		mutableSettings = true;
+
+		settings = {
+			tray.enabled = false;
+			updates.show_notice = false;
+
+			pop_to_root_on_close = true;
+			wrap_navigation = true;
+			keybinding = "vim";
+
+			font.normal = {
+				family = theme.font.sans;
+				size = 10.5;
+			};
+			theme.dark = {
+				name = "system"; # defined below
+				icon_theme = "Default";
+			};
+			launcher_window = {
+				client_side_decorations.enabled = false;
+				material = "none";
+			};
+
+			favorites = [
+				"applications:helium"
+				"applications:io.github.quodlibet.QuodLibet"
+				"applications:thunar"
+			];
+
+			providers = {
+				ai.enabled = false;
+				dictation.enabled = false;
+				snippets.enabled = false;
+
+				calculator.preferences.backend = "qalculate";
+				files.preferences.excludedIndexingPaths = [
+					"${globals.home}/.cache"
+					"${globals.home}/.local"
+				];
+
+				core.entrypoints = disableEntrypoints [
+					"manage-fallback"
+					"open-config-file"
+					"open-default-config"
+					"reload-scripts"
+					"report-bug"
+					"show-logs"
+					"sponsor"
+				];
+				power.entrypoints = disableEntrypoints [
+					"hibernate"
+					"soft-reboot"
+					"sleep"
+				];
+				raycast-compat.entrypoints.store.enabled = false;
+				browser-extension.entrypoints = disableEntrypoints [
+					"clear-history"
+					"shortcut-active-tab"
+				];
+				wm.entrypoints = disableEntrypoints [
+					"toggle-floating"
+					"toggle-fullscreen"
+					"toggle-overview"
+				];
+				media.entrypoints = disableEntrypoints [
+					"toggle-mute"
+					"volume-0"
+					"volume-100"
+					"volume-25"
+					"volume-50"
+					"volume-75"
+					"volume-down"
+					"volume-up"
+				];
+			};
+		};
+
 		themes.system = {
 			meta = {
 				version = 1;
@@ -45,7 +102,10 @@
 					secondary_background = bg2;
 					border = bg1;
 				};
-				main_window.border = bg1;
+				main_window = {
+					border = bg1;
+					outer_border = "#00000000";
+				};
 				settings_window.border = bg1;
 				accents = {
 					red = red;
@@ -104,41 +164,6 @@
 					bar = fg3;
 					spinner = fg3;
 				};
-			};
-		};
-	};
-
-	hm.programs.fuzzel = {
-		enable = true;
-		settings = {
-			main = {
-				font = "${theme.font.sans}:size=13";
-				terminal = "${pkgs.foot}/bin/foot";
-
-				use-bold = true;
-				show-actions = true;
-				icons-enabled = false;
-
-				width = 60;
-				lines = 25;
-				tabs = 2;
-				horizontal-pad = 40;
-				vertical-pad = 40;
-			};
-			border = {
-				width = 0;
-				radius = 0;
-			};
-			colors = with builtins.mapAttrs (k: v: "${v}ff") theme.colors; {
-				background = bg1;
-				text = fg0;
-				prompt = orange;
-				placeholder = fg3;
-				input = fg0;
-				match = blue;
-				selection = bgBlue;
-				selection-text = fg0;
-				selection-match = blue;
 			};
 		};
 	};

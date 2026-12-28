@@ -17,6 +17,9 @@ rec {
 		bgBlue   = "dddfeb";
 		bgYellow = "f0e6d9";
 
+		low1 = "aaaaaa";
+		low2 = "cccccc";
+
 		fg0 = "333333";
 		fg1 = "202020";
 		fg2 = "000000";
