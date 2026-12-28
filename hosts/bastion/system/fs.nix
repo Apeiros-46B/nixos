@@ -15,11 +15,6 @@
 		};
 	};
 
-	virtualisation.docker = {
-		storageDriver = "zfs";
-		daemon.settings.data-root = "/mnt/docker";
-	};
-
 	# TODO: somehow share dir pathnames between this and the actual config modules
 	# TODO: declarative zfs config with disko-zfs
 	fileSystems = {
@@ -29,7 +24,6 @@
 		"/var"  = { device = "nixos/var";  fsType = "zfs"; };
 		"/home" = { device = "nixos/home"; fsType = "zfs"; };
 
-		"/mnt/docker" = { device = "nixos/docker"; fsType = "zfs"; };
 		"/mnt/media"  = { device = "nixos/media";  fsType = "zfs"; };
 		"/mnt/nas"    = { device = "nixos/nas";    fsType = "zfs"; };
 

@@ -9,6 +9,7 @@
 		./playit.nix
 		./rproxy.nix
 		./shimmie.nix
+		./syncthing.nix
 		./tbots.nix
 		./widevine.nix
 	];

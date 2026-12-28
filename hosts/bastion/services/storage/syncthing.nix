@@ -4,6 +4,8 @@ let
 	tsDomain = "sync.${globals.net.tsDomain}";
 	port = 8384;
 in {
+	my.services.syncthing.enable = true;
+
 	# make newly created folders/files 0750/0640 when Ignore Permissions is set
 	systemd.services.syncthing.serviceConfig.UMask = "0027";
 
@@ -30,7 +32,6 @@ in {
 	];
 
 	services.syncthing = {
-		enable = true;
 		# we don't use the dataDir so don't need to set it
 		guiAddress = "0.0.0.0:${toString port}";
 		guiPasswordFile = config.sops.secrets.syncthing-gui-password.path;

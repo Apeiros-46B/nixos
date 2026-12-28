@@ -2,7 +2,7 @@
 
 {
 	sops.secrets.cloudflare-acme-tokens = {
-		sopsFile = ./Secrets.yaml;
+		sopsFile = ./Secrets-acme-tmp.yaml;
 		owner = "acme";
 		group = "acme";
 		mode = "0400";

@@ -97,7 +97,7 @@ in {
 		];
 		extraFlags = [
 			"--collector.disable-defaults"
-			"--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|mnt/docker/.+)($|/)"
+			"--collector.filesystem.mount-points-exclude=^/(dev|proc|sys)($|/)"
 		];
 	};
 

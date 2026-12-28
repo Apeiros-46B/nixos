@@ -2,8 +2,8 @@
 
 {
 	imports = [
+		./acme.nix
 		./tailscale.nix
-		./pihole.nix
 	];
 
 	# TODO: at some point it's probably worth considering if my.services.* should take

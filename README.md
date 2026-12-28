@@ -52,7 +52,7 @@ sudo -H -u "$owner" age-keygen -y "$key"
 case "$(hostname)" in
   acropolis) owner=apeiros; scopes=(hosts/acropolis) ;;
   atlas) owner=apeiros; scopes=(config/common config/desktop) ;;
-  bastion) owner=config; scopes=(hosts/bastion config/server) ;;
+  bastion) owner=config; scopes=(hosts/bastion) ;;
   *) exit 1 ;;
 esac
 
@@ -74,7 +74,7 @@ rotation for existing servers where config has no sudo, run from root term after
 sudo -H bash -eu <<'BASH'
 cd /home/config/nixos
 runuser -u config -- test -r /home/config/.config/sops/age/keys.txt
-find hosts/bastion config/server -type f -name Secrets.yaml -exec sh -eu -c '
+find hosts/bastion -type f -name Secrets.yaml -exec sh -eu -c '
   old_key=/root/.config/sops/age/keys.txt
   new_key=/home/config/.config/sops/age/keys.txt
   for file do

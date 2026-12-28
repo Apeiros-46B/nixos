@@ -1,7 +1,8 @@
 { globals, ... }:
 
 {
-	# already enabled in common/services/syncthing, just set some PC-specific options
+	my.services.syncthing.enable = true;
+
 	services.syncthing = {
 		user = globals.user;
 		dataDir = "${globals.dir.pub}";

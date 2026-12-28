@@ -1,10 +1,7 @@
 { lib, pkgs, ... }:
 
 {
-	virtualisation.podman = {
-		enable = true;
-		dockerCompat = true;
-	};
+	virtualisation.podman.enable = true;
 
 	environment.systemPackages = [ pkgs.distrobox ];
 	environment.etc."distrobox/distrobox.conf".text = ''
