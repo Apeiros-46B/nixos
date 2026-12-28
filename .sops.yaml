@@ -2,7 +2,7 @@
 keys:
   - &root_acropolis age140kzyrzxdj062846re2ez345z7u6ld6gwhvydyavfznsphynqcxqqpq9lr
   - &apeiros_atlas age1a8k92qtqenmgw8039ryw89qhg0vxgxkkzxp7hfqqmmmegfs9my2srtzqt6
-  - &config_bastion age1fann0a30ws9aguk50rpmzwpsmr76w6ukf9rd6d87dcfwh6h4cfeqp09qv9
+  - &dev_bastion age1fann0a30ws9aguk50rpmzwpsmr76w6ukf9rd6d87dcfwh6h4cfeqp09qv9
 creation_rules:
   - path_regex: ^hosts/acropolis/.*\.(yaml|yml|json|env|ini)$
     key_groups:
@@ -15,13 +15,13 @@ creation_rules:
   - path_regex: ^hosts/bastion/.*\.(yaml|yml|json|env|ini)$
     key_groups:
     - age:
-      - *config_bastion
+      - *dev_bastion
   - path_regex: ^config/common/.*\.(yaml|yml|json|env|ini)$
     key_groups:
     - age:
       - *root_acropolis
       - *apeiros_atlas
-      - *config_bastion
+      - *dev_bastion
   - path_regex: ^config/desktop/.*\.(yaml|yml|json|env|ini)$
     key_groups:
     - age:
@@ -30,4 +30,4 @@ creation_rules:
   - path_regex: ^config/server/.*\.(yaml|yml|json|env|ini)$
     key_groups:
     - age:
-      - *config_bastion
+      - *dev_bastion

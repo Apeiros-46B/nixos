@@ -1,14 +1,14 @@
-{ config, ... }:
+{ config, globals, ... }:
 
 {
-	# for editing nix config without root
-	users.users.config = {
+	# for editing nix config without root, and for server-side remote development
+	users.users.${globals.devUser} = {
 		isNormalUser = true;
 		homeMode = "0700";
 		hashedPassword = "!";
 	};
 	environment.shellAliases = {
-		config = "${config.security.wrapperDir}/sudo -iu config";
+		dev = "${config.security.wrapperDir}/sudo -iu ${globals.devUser}";
 	};
-	services.openssh.settings.DenyUsers = [ "config" ];
+	services.openssh.settings.DenyUsers = [ globals.devUser ];
 }

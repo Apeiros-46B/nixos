@@ -1,7 +1,7 @@
 { config, globals, inputs, pkgs, ... }:
 
 let
-	keyOwner = if globals.hostType == "server" then "config" else globals.user;
+	keyOwner = if globals.hostType == "server" then globals.devUser else globals.user;
 in {
 	imports = [
 		inputs.sops-nix.nixosModules.sops

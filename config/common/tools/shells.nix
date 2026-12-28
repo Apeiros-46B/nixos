@@ -10,7 +10,7 @@ let
 		[ -z "$CONTAINER_ID" ] && [ -z "$SSH_TTY" ] && [ -z "$branch" ] && exit 0
 		echo -n "%K{8} "
 		[ "$branch" ] && echo -n "#$branch "
-		[ "$SSH_TTY" ] && echo -n "@%m "
+		[ "$SSH_TTY" ] && echo -n "%n@%m "
 		[ "$CONTAINER_ID" ] && echo -n ".$CONTAINER_ID "
 		echo -n "%F{0}%K{2} %k%f"
 	''}/bin/zsh-rprompt";
@@ -59,9 +59,15 @@ in {
 
 		# {{{ prompt for non-regular users
 		promptInit = ''
-			PS1='${mkPS1 "5"}'
-			PS2='${mkPS2 "5"}'
-			PS3='${mkPS3 "5"}'
+			if (( EUID == 0 )); then
+				PS1='${mkPS1 "5"}'
+				PS2='${mkPS2 "5"}'
+				PS3='${mkPS3 "5"}'
+			else
+				PS1='${mkPS1 "2"}'
+				PS2='${mkPS2 "2"}'
+				PS3='${mkPS3 "2"}'
+			fi
 			ZLE_RPROMPT_INDENT=0
 			precmd() {
 				RPROMPT="$(${rprompt_script})"
