@@ -1,4 +1,4 @@
-{ config, pkgs, globals, ... }:
+{ config, inputs, pkgs, globals, ... }:
 
 let
 	# make prompts with the specified accent color
@@ -10,11 +10,17 @@ let
 		[ -z "$CONTAINER_ID" ] && [ -z "$SSH_TTY" ] && [ -z "$branch" ] && exit 0
 		echo -n "%K{8} "
 		[ "$branch" ] && echo -n "#$branch "
-		[ "$SSH_TTY" ] && echo -n "%n@%m "
+		if [ "$SSH_TTY" ]; then
+			[ "$EUID" != "${globals.uid}" ] && echo -n "%n"
+			echo -n "@%m "
+		fi
 		[ "$CONTAINER_ID" ] && echo -n ".$CONTAINER_ID "
 		echo -n "%F{0}%K{2} %k%f"
 	''}/bin/zsh-rprompt";
 in {
+	imports = [ inputs.nix-index-database.nixosModules.default ];
+	programs.nix-index-database.comma.enable = true;
+
 	# TODO: set this up with nix-index
 	environment.systemPackages = [ pkgs.comma ];
 
