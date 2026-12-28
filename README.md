@@ -1,3 +1,8 @@
+# TODO
+
+- document new machine zfs installation and config bootstrap
+- designate one non-server machine for administrating keys, should be able to decrypt server secrets
+
 # new machine setup
 
 also login to tailscale and bring it up
