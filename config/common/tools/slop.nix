@@ -1,5 +1,6 @@
 { pkgs, ... }:
 
 {
-	environment.systemPackages = with pkgs.llm-agents; [ codex ];
+	# failing build
+	#environment.systemPackages = with pkgs.llm-agents; [ codex ];
 }
