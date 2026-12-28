@@ -67,3 +67,26 @@ sudo -v && find "${scopes[@]}" -type f -name Secrets.yaml -exec sh -eu -c '
   done
 ' sh "$owner" {} +
 ```
+
+rotation for existing servers where config has no sudo, run from root term after syncing new .sops.yaml with matching config key
+
+```bash
+sudo -H bash -eu <<'BASH'
+cd /home/config/nixos
+runuser -u config -- test -r /home/config/.config/sops/age/keys.txt
+find hosts/bastion config/server -type f -name Secrets.yaml -exec sh -eu -c '
+  old_key=/root/.config/sops/age/keys.txt
+  new_key=/home/config/.config/sops/age/keys.txt
+  for file do
+    key=$old_key
+    if SOPS_AGE_KEY_FILE="$new_key" sops decrypt "$file" >/dev/null 2>&1; then
+      key=$new_key
+    fi
+    SOPS_AGE_KEY_FILE="$key" sops updatekeys --yes "$file"
+    chown "config:$(id -gn config)" "$file"
+    runuser -u config -- env SOPS_AGE_KEY_FILE="$new_key" sops rotate --in-place "$file"
+    runuser -u config -- env SOPS_AGE_KEY_FILE="$new_key" sops decrypt "$file" >/dev/null
+  done
+' sh {} +
+BASH
+```
