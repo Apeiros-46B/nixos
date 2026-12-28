@@ -52,11 +52,27 @@ in functions.linkImpure "quickshell" {
 		awww
 	];
 
+	hm.systemd.user.services.wl-gammarelay = {
+		Unit = {
+			Description = "Wayland color temperature relay";
+			PartOf = [ "graphical-session.target" ];
+			ConditionEnvironment = "WAYLAND_DISPLAY";
+		};
+		Service = {
+			Type = "dbus";
+			BusName = "rs.wl-gammarelay";
+			ExecStart = "${pkgs.wl-gammarelay-rs}/bin/wl-gammarelay-rs run";
+			Restart = "on-failure";
+			TimeoutStartSec = "5s";
+		};
+	};
+
 	hm.systemd.user.services.quickshell = {
 		Unit = {
 			Description = "Quickshell";
 			PartOf = [ "graphical-session.target" ];
-			After = [ "graphical-session.target" ];
+			Wants = [ "wl-gammarelay.service" ];
+			After = [ "graphical-session.target" "wl-gammarelay.service" ];
 			ConditionEnvironment = "NIRI_SOCKET";
 		};
 		Service = {

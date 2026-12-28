@@ -26,4 +26,5 @@
 		];
 	};
 	programs.xfconf.enable = true;
+	services.tumbler.enable = true;
 }

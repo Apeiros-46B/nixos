@@ -50,6 +50,7 @@
 			binds = with config.hm.lib.niri.actions; let
 				sh = spawn "sh" "-c";
 				vici = spawn "vicinae";
+				playerctl = spawn "playerctl" "-p" "quodlibet,%any";
 				no-repeat = action: { repeat = false; inherit action; };
 				allow-when-locked = action: { allow-when-locked = true; inherit action; };
 			in {
@@ -73,7 +74,7 @@
 				"Mod+V"       = no-repeat (vici "vicinae://launch/clipboard/history");
 
 				"Mod+E" = no-repeat (spawn "emacsclient" "-a" "" "-c");
-				"Mod+Shift+S" = no-repeat (sh ''grim -g "$(slurp)" - | wl-copy'');
+				"Mod+Shift+S" = no-repeat (sh "niri msg action screenshot"); # probably native way to to this without client subproc
 				"Mod+Ctrl+Shift+S" = no-repeat (sh ''
 					file="$(${pkgs.coreutils}/bin/mktemp)"
 					grim -g "$(slurp)" "$file" && imv "$file"; rm "$file"
@@ -94,15 +95,12 @@
 				"XF86AudioMicMute" = allow-when-locked (
 					spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"
 				);
-				"XF86AudioRewind" = allow-when-locked (
-					spawn "playerctl" "-p" "mpd,%any" "position" "15-"
-				);
-				"XF86AudioForward" = allow-when-locked (
-					spawn "playerctl" "-p" "mpd,%any" "position" "15+"
-				);
-				"XF86AudioPrev" = allow-when-locked (spawn "playerctl" "-p" "mpd,%any" "previous");
-				"XF86AudioNext" = allow-when-locked (spawn "playerctl" "-p" "mpd,%any" "next");
-				"XF86AudioPlay" = allow-when-locked (spawn "playerctl" "-p" "mpd,%any" "play-pause");
+
+				"XF86AudioRewind"  = allow-when-locked (playerctl "position" "15-");
+				"XF86AudioForward" = allow-when-locked (playerctl "position" "15+");
+				"XF86AudioPrev"    = allow-when-locked (playerctl "previous");
+				"XF86AudioNext"    = allow-when-locked (playerctl "next");
+				"XF86AudioPlay"    = allow-when-locked (playerctl "play-pause");
 
 				"XF86MonBrightnessUp" = allow-when-locked (spawn "brightnessctl" "set" "5%+");
 				"XF86MonBrightnessDown" = allow-when-locked (spawn "brightnessctl" "set" "5%-");
@@ -182,6 +180,7 @@
 					matches = [
 						{ app-id = "^helium$"; }
 						{ app-id = "^gimp-3.0$"; }
+						{ app-id = "^org.darktable.darktable$"; title = "darktable"; }
 					];
 					open-maximized = true;
 				}
@@ -263,9 +262,11 @@
 				size = config.hm.home.pointerCursor.size;
 				hide-when-typing = false;
 			};
+			hotkey-overlay.skip-at-startup = true;
 			gestures.hot-corners.enable = false;
 			animations.slowdown = 0.75;
 			prefer-no-csd = true;
+			screenshot-path = "~/pic/scr/niri_%Y%m%d_%H%M%S.png";
 			xwayland-satellite = {
 				enable = true;
 				path = "${pkgs.xwayland-satellite}/bin/xwayland-satellite";
@@ -297,6 +298,7 @@
 			(plain "window-rule" [
 				(leaf "match" { is-active = false; })
 				(leaf "exclude" { app-id = "^helium$"; })
+				(leaf "exclude" { app-id = "^org.darktable.darktable$"; })
 				(leaf "opacity" 0.8)
 				(plain "background-effect" [
 					(leaf "blur" true)

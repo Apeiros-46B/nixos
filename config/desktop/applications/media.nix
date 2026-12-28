@@ -19,12 +19,12 @@
 			};
 		}))
 		(quodlibet-full.overrideAttrs (oldAttrs: {
-			version = "patched-2026-10-27-eac8272";
+			version = "patched-2026-12-21-5c4c3a5";
 			src = fetchFromGitHub {
 				owner = "Apeiros-46B";
 				repo = "quodlibet";
-				rev = "3fe0b88d1fb9c9639fb309160de396919caaf0b4";
-				hash = "sha256-fsevjPF2C1evFo/9zSoVIFMYczXB226eUJnwn6KO3kE=";
+				rev = "5c4c3a5ac85f18d447f46da1331063e08674e975";
+				hash = "sha256-l8xDoDw5s6Y+Jze1zPftIZ7m9Jfh/QKa7xek8XDtHeM=";
 			};
 			postInstall = "ln -s quodlibet-cmd $out/bin/quodlibet";
 		}))
