@@ -25,7 +25,7 @@ let
 	});
 in {
 	# TODO: metrics
-	my.services.rproxy.tsDomains."notes.ts.apeiros.xyz" = port;
+	my.services.rproxy.routes."notes.ts.apeiros.xyz".port = port;
 
 	services.silverbullet = {
 		enable = true;

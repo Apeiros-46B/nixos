@@ -1,7 +1,11 @@
 { inputs, config, globals, ... }:
 
-{
+let
+	domain = "img.${globals.net.tsDomain}";
+in {
 	imports = [ inputs.shimmie2.nixosModules.default ];
+
+	my.services.rproxy.tailnetVhosts = [ domain ];
 
 	sops.secrets.shimmie-env = {
 		sopsFile = ./Secrets.yaml;
@@ -106,7 +110,7 @@
 
 		nginx = {
 			enable = true;
-			virtualHost = "img.${globals.net.tsDomain}";
+			virtualHost = domain;
 			forceSSL = true;
 			useACMEHost = globals.net.tsDomain;
 		};

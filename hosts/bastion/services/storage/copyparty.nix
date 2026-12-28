@@ -21,9 +21,12 @@ in {
 	};
 
 	networking.firewall.allowedTCPPorts = [ port ];
-	my.services.rproxy = {
-		domains.${domain} = port;
-		tsDomains.${tsDomain} = port;
+	my.services.rproxy.routes = {
+		${domain} = {
+			inherit port;
+			public = true;
+		};
+		${tsDomain}.port = port;
 	};
 
 	sops.secrets.copyparty-inbox-password = {
@@ -74,7 +77,7 @@ in {
 			# connection
 			i = "0.0.0.0";
 			p = [ port ];
-			rproxy = 1; # frp setup
+			rproxy = 1; # modules/rproxy.nix, nginx setup
 			xff-src = "127.0.0.1";
 			xff-hdr = "x-real-ip";
 			http-only = true; # accessed through rproxy, it provides https

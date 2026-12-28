@@ -9,7 +9,7 @@ in {
 	# make newly created folders/files 0750/0640 when Ignore Permissions is set
 	systemd.services.syncthing.serviceConfig.UMask = "0027";
 
-	my.services.rproxy.tsDomains.${tsDomain} = 8384;
+	my.services.rproxy.routes.${tsDomain}.port = port;
 
 	sops.secrets.syncthing-gui-password = {
 		sopsFile = ./Secrets.yaml;

@@ -6,16 +6,6 @@
 		./tailscale.nix
 	];
 
-	# TODO: at some point it's probably worth considering if my.services.* should take
-	# `secrets = { file = ./Secrets.yaml, value = "frp-token" }` for more decoupling.
-	# then the module can properly set restartUnits etc.
-	sops.secrets.frp-token = {
-		sopsFile = ./Secrets.yaml;
-		owner = "root";
-		group = "root";
-		mode = "0400";
-	};
-
 	sops.secrets.vultr-api-key = {
 		sopsFile = ./Secrets.yaml;
 		owner = "grafana";
@@ -24,10 +14,7 @@
 		restartUnits = [ "grafana.service" ];
 	};
 
-	my.services.rproxy = {
-		enable = true;
-		tokenPath = config.sops.secrets.frp-token.path;
-	};
+	my.services.rproxy.enable = true;
 
 	services.grafana.provision.datasources.settings.datasources = [{
 		name = "Infinity - Vultr";

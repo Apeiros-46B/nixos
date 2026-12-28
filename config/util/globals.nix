@@ -25,8 +25,8 @@ rec {
 		pubDomain = "apeiros.xyz";
 		tsDomain = "ts.apeiros.xyz";
 		tsRange = "100.64.0.0/10";
+		tsRange6 = "fd7a:115c:a1e0::/48";
 		lanRange = "192.168.1.0/24";
-		frpVpsIp = "216.128.184.119";
 	};
 
 	dir = rec {

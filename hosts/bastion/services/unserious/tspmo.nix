@@ -6,7 +6,10 @@ let
 in {
 	imports = [ inputs.tspmo.nixosModules.default ];
 
-	my.services.rproxy.domains.${domain} = port;
+	my.services.rproxy.routes.${domain} = {
+		inherit port;
+		public = true;
+	};
 
 	sops.secrets.tspmo-secrets-json = {
 		sopsFile = ./Secrets.yaml;

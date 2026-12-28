@@ -1,47 +1,97 @@
-{ config, lib, globals, ... }:
+{ config, lib, globals, rproxyBackends, ... }:
 
 let
 	cfg = config.my.services.rproxy;
-	mkLocation = port: {
-		proxyPass = "http://127.0.0.1:${toString port}";
-		proxyWebsockets = true;
-		extraConfig = ''
-			proxy_buffering off;
-			client_max_body_size 0;
-			proxy_set_header X-Real-IP $remote_addr;
-			proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-		'';
-	};
-	frpProxyPort = 4443;
+
+	addBackendAddress = address: _domain: route: route // { inherit address; };
+
+	readUpstreamRoutes = hostname:
+		let backend = rproxyBackends.${hostname};
+		in
+		assert lib.assertMsg (backend.address != null)
+			"Set my.services.rproxy.backendAddress on ${hostname} before importing its routes.";
+		lib.mapAttrs (addBackendAddress backend.address) backend.routes;
+
+	requireSingleRoute = domain: defns:
+		assert lib.assertMsg (builtins.length defns == 1)
+			"Multiple reverse proxy routes are defined for ${domain}.";
+		builtins.head defns;
+
+	localRoutes = lib.mapAttrs (addBackendAddress "127.0.0.1") cfg.routes;
+	upstreamRoutes = map readUpstreamRoutes cfg.upstreamHosts;
+	routes = lib.zipAttrsWith requireSingleRoute ([ localRoutes ] ++ upstreamRoutes);
+
+	mkLocation = route: location:
+		if location.return != null then { inherit (location) return; } else {
+			proxyPass = "http://${route.address}:${toString route.port}${location.path}";
+			proxyWebsockets = true;
+			extraConfig = ''
+				proxy_buffering off;
+				client_max_body_size 0;
+				proxy_set_header X-Real-IP $remote_addr;
+				proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+			'';
+		};
+
+	tailnetAccess = ''
+		allow ${globals.net.tsRange};
+		allow ${globals.net.tsRange6};
+		deny all;
+	'';
 in {
 	options.my.services.rproxy = with lib; {
-		enable = mkEnableOption "rproxy";
-		tokenPath = mkOption {
-			type = types.str;
-			description = "Path to a secret file containing the FRP client token.";
+		enable = mkEnableOption "nginx ingress for reverse proxy routes";
+
+		backendAddress = mkOption {
+			type = types.nullOr types.nonEmptyStr;
+			default = null;
+			description = "In a non-ingress host config, set to its own IP reachable from ingress";
 		};
-		domains = mkOption {
-			type = types.attrsOf types.port;
-			default = {};
-			description = "Map of domains to their backend ports (FRP PROXY protocol)";
+
+		upstreamHosts = mkOption {
+			type = types.listOf types.str;
+			default = [];
+			description = "Names of hosts whose routes this ingress should serve";
 		};
-		tsDomains = mkOption {
-			type = types.attrsOf types.port;
-			default = {};
-			description = "Map of Tailscale domains to their backend ports";
+
+		tailnetVhosts = mkOption {
+			type = types.listOf types.str;
+			default = [];
+			description = "Tailnet-only nginx virtual hosts declared outside the rproxy routes";
 		};
-		extraProxies = mkOption {
-			type = types.attrsOf (types.submodule ({ name, config, ... }: {
+
+		routes = mkOption {
+			type = types.attrsOf (types.submodule {
 				options = {
-					name = lib.mkOption { type = types.str; default = name; };
-					type = lib.mkOption { type = types.enum [ "tcp" "udp" ]; };
-					localIP = lib.mkOption { type = types.str; default = "127.0.0.1"; };
-					localPort = lib.mkOption { type = types.port; };
-					remotePort = lib.mkOption { type = types.port; default = config.localPort; };
+					port = mkOption {
+						type = types.port;
+						description = "HTTP port of the backend service.";
+					};
+					public = mkEnableOption "Non-Tailscale access to this route?";
+
+					locations = mkOption {
+						type = types.attrsOf (types.submodule {
+							options = {
+								path = mkOption {
+									type = types.str;
+									default = "";
+									description = "Override the request path sent to the backend";
+								};
+								return = mkOption {
+									type = types.nullOr types.str;
+									default = null;
+									description = "Return this nginx response without contacting the backend";
+								};
+							};
+						});
+						default = { "/" = {}; };
+						description = "Nginx location patterns served by this route";
+					};
 				};
-			}));
+			});
+
 			default = {};
-			description = "Extra FRP proxies";
+			description = "Routes for this host's services (keyed by domain name)";
 		};
 	};
 
@@ -62,81 +112,24 @@ in {
 			sslCiphers = "AES256+EECDH:AES256+EDH:!aNULL";
 
 			appendHttpConfig = ''
-				set_real_ip_from 127.0.0.1;
-				real_ip_header proxy_protocol;
-
 				map $scheme $hsts_header {
 					https "max-age=31536000; includeSubdomains; preload";
 				}
 				add_header Strict-Transport-Security $hsts_header;
-
 				add_header 'Referrer-Policy' 'origin-when-cross-origin';
 				add_header X-Frame-Options SAMEORIGIN;
 				add_header X-Content-Type-Options nosniff;
 			'';
-		};
 
-		services.nginx.virtualHosts =
-			(lib.mapAttrs (domain: port: {
-				useACMEHost = globals.net.pubDomain;
-				forceSSL = true;
-				listen = [
-					{
-						addr = "0.0.0.0";
-						port = 443;
-						ssl = true;
-					}
-					{
-						addr = "127.0.0.1";
-						port = frpProxyPort;
-						ssl = true;
-						extraParameters = [ "proxy_protocol" ];
-					}
-				];
-				locations."/" = mkLocation port;
-			}) cfg.domains)
-			//
-			(lib.mapAttrs (domain: port: {
-				useACMEHost = globals.net.tsDomain;
-				forceSSL = true;
-				locations."/" = mkLocation port;
-			}) cfg.tsDomains);
-
-		systemd.services.frp-rproxy.serviceConfig.LoadCredential = [
-			"frp-token:${cfg.tokenPath}"
-		];
-
-		services.frp.instances.rproxy = {
-			enable = true;
-			role = "client";
-			settings = {
-				serverAddr = globals.net.frpVpsIp;
-				serverPort = 7000;
-
-				auth.method = "token";
-				auth.tokenSource = {
-					type = "file";
-					file.path = "/run/credentials/frp-rproxy.service/frp-token";
-				};
-
-				proxies = [
-					{
-						name = "nginx-http";
-						type = "tcp";
-						localIP = "127.0.0.1";
-						localPort = 80;
-						remotePort = 80;
-					}
-					{
-						name = "nginx-https";
-						type = "tcp";
-						localIP = "127.0.0.1";
-						localPort = frpProxyPort;
-						remotePort = 443;
-						transport.proxyProtocolVersion = "v2";
-					}
-				] ++ lib.attrValues cfg.extraProxies;
-			};
+			virtualHosts = lib.mkMerge [
+				(lib.mapAttrs (_: route: {
+					useACMEHost = if route.public then globals.net.pubDomain else globals.net.tsDomain;
+					forceSSL = true;
+					extraConfig = lib.optionalString (!route.public) tailnetAccess;
+					locations = lib.mapAttrs (_: mkLocation route) route.locations;
+				}) routes)
+				(lib.genAttrs cfg.tailnetVhosts (_: { extraConfig = tailnetAccess; }))
+			];
 		};
 	};
 }

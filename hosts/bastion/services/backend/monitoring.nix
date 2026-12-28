@@ -10,9 +10,9 @@ let
 	zfsExporterPort = 9101;
 	smartctlExporterPort = 9102;
 in {
-	my.services.rproxy.tsDomains = {
-		${grafanaDomain} = grafanaPort;
-		${prometheusDomain} = prometheusPort;
+	my.services.rproxy.routes = {
+		${grafanaDomain}.port = grafanaPort;
+		${prometheusDomain}.port = prometheusPort;
 	};
 
 	sops.secrets.grafana-secret-key = {

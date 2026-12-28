@@ -60,8 +60,8 @@ in {
 	};
 
 	# {{{ media servers
-	my.services.rproxy.tsDomains."vid.ts.apeiros.xyz" = jellyfinPort;
-	my.services.rproxy.tsDomains."books.ts.apeiros.xyz" = komgaPort;
+	my.services.rproxy.routes."vid.ts.apeiros.xyz".port = jellyfinPort;
+	my.services.rproxy.routes."books.ts.apeiros.xyz".port = komgaPort;
 
 	nixarr = {
 		jellyfin = {
@@ -79,7 +79,7 @@ in {
 	# }}}
 
 	# {{{ downloading
-	my.services.rproxy.tsDomains."qb.ts.apeiros.xyz" = quiPort;
+	my.services.rproxy.routes."qb.ts.apeiros.xyz".port = quiPort;
 
 	# SETUP: first-time need to point qui to qb, use vpn bridge addr 192.168.15.1:8085
 	# see https://nixarr.com/wiki/examples/example-4/
@@ -104,9 +104,9 @@ in {
 	# }}}
 
 	# {{{ TODO
-	# my.rproxy.tsDomains = {
-		# "bazarr.ts.apeiros.xyz" = bazarrPort;
-		# "seerr.ts.apeiros.xyz" = seerrPort;
+	# my.services.rproxy.routes = {
+		# "bazarr.ts.apeiros.xyz".port = bazarrPort;
+		# "seerr.ts.apeiros.xyz".port = seerrPort;
 	# }
 
 	# nixarr = {

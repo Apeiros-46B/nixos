@@ -5,9 +5,17 @@ let
 	pubDomain = "stats.${globals.net.pubDomain}";
 	tsDomain = "stats.${globals.net.tsDomain}";
 in {
-	my.services.rproxy = {
-		domains.${pubDomain} = port;
-		tsDomains.${tsDomain} = port;
+	my.services.rproxy.routes = {
+		${pubDomain} = {
+			inherit port;
+			public = true;
+			locations = {
+				"/".return = "404";
+				"= /assets/main.js".path = "/js/script.outbound-links.js";
+				"= /main".path = "/api/event";
+			};
+		};
+		${tsDomain}.port = port;
 	};
 
 	sops.secrets.plausible-secret-keybase = {
@@ -28,29 +36,6 @@ in {
 			baseUrl = "https://${tsDomain}"; # fixes dashboard cross-origin issues
 			disableRegistration = false;
 			secretKeybaseFile = config.sops.secrets.plausible-secret-keybase.path;
-		};
-	};
-
-	services.nginx.virtualHosts.${tsDomain}.locations."/" = {
-		proxyPass = "http://127.0.0.1:${toString port}";
-		proxyWebsockets = true; # login and dashboard things require websockets
-	};
-
-	# override rproxy to rewrite and hide dashboard
-	services.nginx.virtualHosts.${pubDomain} = {
-		# don't show dashboard
-		locations."/" = lib.mkForce {
-			return = "404";
-		};
-
-		# rewrite script name
-		locations."= /assets/main.js" = {
-			proxyPass = "http://127.0.0.1:${toString port}/js/script.outbound-links.js";
-		};
-
-		# telemetry endpoint
-		locations."= /main" = {
-			proxyPass = "http://127.0.0.1:${toString port}/api/event";
 		};
 	};
 }

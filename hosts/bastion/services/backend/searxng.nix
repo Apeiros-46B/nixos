@@ -10,7 +10,7 @@ in {
 		mode = "0400";
 	};
 
-	my.services.rproxy.tsDomains."search.${globals.net.tsDomain}" = port;
+	my.services.rproxy.routes."search.${globals.net.tsDomain}".port = port;
 
 	# internal use only, no need for ratelimiting or uwsgi
 	services.searx = {

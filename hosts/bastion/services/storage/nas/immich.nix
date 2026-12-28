@@ -15,9 +15,12 @@ in {
 		mode = "0700"; # immich resets it to 0700 anyways
 	};
 
-	my.services.rproxy = {
-		domains.${pubDomain} = pubPort;
-		tsDomains.${tsDomain} = privPort;
+	my.services.rproxy.routes = {
+		${pubDomain} = {
+			port = pubPort;
+			public = true;
+		};
+		${tsDomain}.port = privPort;
 	};
 
 	sops.secrets.immich-env = {

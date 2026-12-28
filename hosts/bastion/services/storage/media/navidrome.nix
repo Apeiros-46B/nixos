@@ -41,7 +41,10 @@ in {
 	};
 	systemd.services.sidechain.serviceConfig.UMask = "0027";
 
-	my.services.rproxy.domains.${domain} = port;
+	my.services.rproxy.routes.${domain} = {
+		inherit port;
+		public = true;
+	};
 
 	sops.secrets.navidrome-env = {
 		sopsFile = ./Secrets.yaml;
