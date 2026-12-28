@@ -2,25 +2,9 @@
 
 let
 	# make prompts with the specified accent color
-	mkPS1   = color: "%F{0}%B%(0?.%K{${color}} .%K{1} )%(1j.&%j .)%b%K{8}%f %~ %k ";
-	mkPS2   = color: "%K{${color}} %K{8} + %k ";
-	mkPS3   = color: "%K{${color}} %K{8} > %k ";
-	# TODO: apply
-	bashPS1 = ''
-		prompt_accent() {
-			if [ $? -ne 0 ]; then
-				tput setab 1
-			elif [ "$(whoami)" = root ]; then
-				tput setab 5
-			else
-				tput setab 2
-			fi
-		}
-		prompt_host() {
-			[ $SSH_TTY ] && echo "$(hostname)."
-		}
-		PS1='$(prompt_accent) $(tput setab 8) $(prompt_host)\w $(tput sgr0) '
-	'';
+	mkPS1 = color: "%F{0}%B%(0?.%K{${color}} .%K{1} )%(1j.&%j .)%b%K{8}%f %~ %k ";
+	mkPS2 = color: "%K{${color}} %K{8} + %k ";
+	mkPS3 = color: "%K{${color}} %K{8} > %k ";
 	rprompt_script = "${pkgs.writeShellScriptBin "zsh-rprompt" ''
 		branch="$(git rev-parse --abbrev-ref HEAD 2> /dev/null)"
 		[ -z "$CONTAINER_ID" ] && [ -z "$SSH_TTY" ] && [ -z "$branch" ] && exit 0
@@ -43,8 +27,12 @@ in {
 		let
 			cfg = globals.dir.nix;
 			name = globals.hostname;
+			wrappers = config.security.wrapperDir;
 		in
 	{
+		sudo = "${wrappers}/sudo";
+		root = "${wrappers}/sudo -i";
+
 		# preferred arguments
 		ls = "ls -F --color=auto --group-directories-first";
 		ip = "ip --color";
@@ -58,7 +46,7 @@ in {
 
 		# NixOS
 		nixgen    = "readlink /nix/var/nix/profiles/system";
-		rebuild   = "sudo nixos-rebuild switch --flake '${cfg}#${name}'";
+		rebuild   = "${wrappers}/sudo nixos-rebuild switch --flake '${cfg}#${name}'";
 		update    = "pushd '${cfg}'; nix flake update; reb --upgrade; popd";
 		hm        = "home-manager";
 		hmrebuild = "home-manager switch --flake '${cfg}#${name}'";
@@ -69,7 +57,7 @@ in {
 	programs.zsh = {
 		enable = true;
 
-		# {{{ prompt for root user
+		# {{{ prompt for non-regular users
 		promptInit = ''
 			PS1='${mkPS1 "5"}'
 			PS2='${mkPS2 "5"}'

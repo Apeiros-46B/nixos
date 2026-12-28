@@ -3,14 +3,14 @@ inputs:
 let
 	lib = inputs.nixpkgs.lib;
 	# {{{ host constructor
-	mkHost = hostname: { type, theme, system, stateVersion, globals }: {
+	mkHost = hostname: { type, theme, system, stateVersion }: {
 		name = hostname;
 		value = lib.nixosSystem {
 			inherit system;
 			specialArgs = lib.attrsets.recursiveUpdate
 				(import ../config/util { inherit inputs hostname type; })
 				{
-					inherit inputs globals system;
+					inherit inputs system;
 					theme = import (../config/themes + ("/" + theme) + ".nix");
 				};
 			modules = [

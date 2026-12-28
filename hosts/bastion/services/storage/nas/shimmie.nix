@@ -10,12 +10,23 @@
 		mode = "0400";
 	};
 
+	# launch fix, fpm enters the state directory before switching to the pool user
+	systemd.services.phpfpm-shimmie.serviceConfig.SupplementaryGroups = [ "shimmie" ];
+
+	# logging
 	systemd.tmpfiles.rules = [
 		"a+ /mnt/nas - - - - u:nginx:--x"
+		"d /var/log/shimmie2 0750 shimmie shimmie - -"
+		"f /var/log/shimmie2/php-error.log 0640 shimmie shimmie - -"
 	];
 
+	services.phpfpm.pools.shimmie.settings = {
+		"php_admin_flag[log_errors]" = "on";
+		"php_admin_value[error_log]" = "/var/log/shimmie2/php-error.log";
+	};
+
 	services.shimmie = {
-		enable = false;
+		enable = true;
 		stateDir = "/var/lib/shimmie2";
 		dataDir = "/mnt/nas/shimmie2";
 		dbPath = "/mnt/nas/shimmie2/shimmie.db";

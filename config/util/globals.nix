@@ -22,7 +22,7 @@ rec {
 		pubDomain = "apeiros.xyz";
 		tsDomain = "ts.apeiros.xyz";
 		tsRange = "100.64.0.0/10";
-		lanRange = "10.0.0.0/8";
+		lanRange = "192.168.1.0/24";
 		frpVpsIp = "216.128.184.119";
 	};
 
@@ -38,6 +38,9 @@ rec {
 		tmpl = "${home}/tmpl";
 		vid  = "${home}/vid";
 		vm   = "${home}/vm";
-		nix  = "${cfg}/nixos";
+
+		nix = if type == "desktop"
+			then "${cfg}/nixos"
+			else "/home/config/nixos"; # see config/server/system/default.nix
 	};
 }

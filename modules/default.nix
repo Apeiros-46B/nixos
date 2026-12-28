@@ -4,6 +4,7 @@
 
 {
 	imports = [
+		./codex-lb.nix
 		./dufs.nix
 		./playit.nix
 		./rproxy.nix

@@ -6,5 +6,6 @@
 		./plausible.nix
 		./postgres.nix
 		./searxng.nix
+		./slop.nix
 	];
 }

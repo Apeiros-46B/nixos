@@ -34,6 +34,9 @@
 		shimmie2.url = "github:Apeiros-46B/shimmie2";
 		sidechain.url = "github:Apeiros-46B/sidechain";
 		tspmo.url = "github:Apeiros-46B/tspmo";
+
+		llm-agents.url = "github:numtide/llm-agents.nix";
+		codex-lb.url = "github:Soju06/codex-lb";
 	};
 
 	outputs = inputs: (import ./hosts inputs);
