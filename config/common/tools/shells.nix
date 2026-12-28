@@ -11,7 +11,7 @@ let
 		echo -n "%K{8} "
 		[ "$branch" ] && echo -n "#$branch "
 		if [ "$SSH_TTY" ]; then
-			[ "$EUID" != "${globals.uid}" ] && echo -n "%n"
+			[ "$EUID" != "${toString globals.uid}" ] && echo -n "%n"
 			echo -n "@%m "
 		fi
 		[ "$CONTAINER_ID" ] && echo -n ".$CONTAINER_ID "
@@ -20,9 +20,6 @@ let
 in {
 	imports = [ inputs.nix-index-database.nixosModules.default ];
 	programs.nix-index-database.comma.enable = true;
-
-	# TODO: set this up with nix-index
-	environment.systemPackages = [ pkgs.comma ];
 
 	# make zsh the default shell system-wide
 	users.defaultUserShell = pkgs.zsh;
