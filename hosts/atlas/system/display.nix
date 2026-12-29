@@ -90,6 +90,10 @@
 		};
 	};
 
-	# make text readable in bootloader
+	# make text readable in bootloader and tty
 	boot.loader.systemd-boot.consoleMode = "1";
+	console = {
+		font = "ter-i32b";
+		packages = [ pkgs.terminus_font ];
+	};
 }
