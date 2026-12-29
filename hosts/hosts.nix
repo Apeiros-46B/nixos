@@ -1,3 +1,4 @@
+# TODO: this can be cleaner, just return attrset where hostname = { type = ..., ... }
 mkHost:
 
 [
@@ -22,6 +23,12 @@ mkHost:
 	(mkHost "mnemosyne" {
 		type = "server";
 		theme = "elysium";
+		system = "x86_64-linux";
+		stateVersion = "26.11";
+	})
+	(mkHost "hephaestus" {
+		type = "server";
+		theme = "everforest";
 		system = "x86_64-linux";
 		stateVersion = "26.11";
 	})
