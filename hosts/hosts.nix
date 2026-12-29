@@ -32,4 +32,10 @@ mkHost:
 		system = "x86_64-linux";
 		stateVersion = "26.11";
 	})
+	(mkHost "talos" {
+		type = "server";
+		theme = "everforest";
+		system = "x86_64-linux";
+		stateVersion = "26.11";
+	})
 ]
