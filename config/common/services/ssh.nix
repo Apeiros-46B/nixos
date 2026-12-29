@@ -7,10 +7,10 @@ let
 
 		case "$PAM_TYPE" in
 			open_session)
-				PAYLOAD=" { \"content\": \"⚠️ <@${globals.discord.uid}> \`$PAM_USER@$HOSTNAME\` login from **$PAM_RHOST**\" }"
+				PAYLOAD=" { \"content\": \"📥 \`$PAM_USER@$HOSTNAME\` login from **$PAM_RHOST**\" }"
 				;;
 			close_session)
-				PAYLOAD=" { \"content\": \"⚠️ \`$PAM_USER@$HOSTNAME\` logout from **$PAM_RHOST**\" }"
+				PAYLOAD=" { \"content\": \"📤 \`$PAM_USER@$HOSTNAME\` logout from **$PAM_RHOST**\" }"
 				;;
 		esac
 
