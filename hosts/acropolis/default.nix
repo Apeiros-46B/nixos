@@ -10,15 +10,7 @@
 	boot.loader.systemd-boot.enable = true;
 	boot.loader.efi.canTouchEfiVariables = true;
 
-	users.users.${globals.user}.extraGroups = [ "networkmanager" "video" "render" ];
-	networking.networkmanager = {
-		enable = true;
-		insertNameservers = [
-			"1.1.1.1"
-			"1.0.0.1"
-			"8.8.8.8"
-		];
-	};
+	users.users.${globals.user}.extraGroups = [ "video" "render" ];
 
 	boot.extraModulePackages = [];
 	boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "uas" "sd_mod" ];
@@ -44,8 +36,6 @@
 	swapDevices = [
 		{ device = "/dev/disk/by-uuid/84711563-eb29-4a2b-98ad-752aebfaf030"; }
 	];
-
-	networking.useDHCP = lib.mkDefault true;
 
 	nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 	hardware.enableRedistributableFirmware = true;

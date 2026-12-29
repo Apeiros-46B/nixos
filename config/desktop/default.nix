@@ -6,6 +6,7 @@
 		./games
 		./graphical
 		./services
+		./system
 		./tools
 	];
 

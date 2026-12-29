@@ -9,9 +9,6 @@ rec {
 	name = "Apeiros";
 	home = "/home/${user}";
 
-	devUser = "dev";
-	devHome = "/home/${devUser}";
-
 	# TODO: put under a new "git" attrset
 	gitName = "Apeiros-46B";
 	gitEmail = "Apeiros-46B@users.noreply.github.com";
@@ -27,6 +24,11 @@ rec {
 		tsRange = "100.64.0.0/10";
 		tsRange6 = "fd7a:115c:a1e0::/48";
 		lanRange = "192.168.1.0/24";
+		publicNameservers = [
+			"1.1.1.1" # Cloudflare
+			"1.0.0.1" # Cloudflare
+			"8.8.8.8" # Google
+		];
 	};
 
 	dir = rec {
@@ -44,6 +46,10 @@ rec {
 
 		nix = if type == "desktop"
 			then "${cfg}/nixos"
-			else "${devHome}/nixos"; # see config/server/system/default.nix
+			else "/etc/nixos";
 	};
+
+	sopsKeyFile = if type == "desktop"
+		then "${dir.cfg}/sops/age/keys.txt"
+		else "/root/.config/sops/age/keys.txt";
 }

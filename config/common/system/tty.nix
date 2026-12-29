@@ -25,8 +25,7 @@ let
 	});
 in {
 	console = {
-		font = "ter-i32b";
-		packages = with pkgs; [ terminus_font ];
+		font = "eurlatgr";
 		useXkbConfig = true;
 	};
 
