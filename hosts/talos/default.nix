@@ -1,7 +1,10 @@
 { config, lib, globals, ... }:
 
 {
-	imports = [ ./system ];
+	imports = [
+		./services
+		./system
+	];
 
 	users.users.${globals.user}.openssh.authorizedKeys.keys = [
 		"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKsoEzIJmxTKd+VW7EzDzlicSyqwZAe3zDZeWawPQomW apeiros@atlas"
