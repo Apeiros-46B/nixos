@@ -3,6 +3,7 @@
 let
 	port = 4533;
 	domain = "mus.${globals.net.pubDomain}";
+	tsDomain = "mus.${globals.net.tsDomain}";
 	losslessDir = "/mnt/media/music";
 	lossyDir = "/var/lib/navidrome-mirror";
 in {
@@ -41,6 +42,7 @@ in {
 	};
 	systemd.services.sidechain.serviceConfig.UMask = "0027";
 
+	my.services.rproxy.routes.${tsDomain}.port = port;
 	my.services.rproxy.routes.${domain} = {
 		inherit port;
 		public = true;
