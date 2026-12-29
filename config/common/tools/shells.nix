@@ -19,6 +19,11 @@ let
 	''}/bin/zsh-rprompt";
 in {
 	imports = [ inputs.nix-index-database.nixosModules.default ];
+
+	programs.nix-index = {
+		enableBashIntegration = false;
+		enableZshIntegration = false;
+	};
 	programs.nix-index-database.comma.enable = true;
 
 	# make zsh the default shell system-wide
