@@ -6,11 +6,6 @@ let
 	hosts = import ./hosts.nix;
 	nixosConfigurations = lib.mapAttrs (hostname: host: mkHost hostname host) hosts;
 
-	hostIps = lib.mapAttrs (_: host: {
-		lan = host.lanIp or null;
-		ts = host.tsIp;
-	}) hosts;
-
 	# see modules/rproxy.nix
 	rproxyBackends = lib.mapAttrs (_: host: {
 		address = host.config.my.services.rproxy.backendAddress;
@@ -22,7 +17,7 @@ let
 		specialArgs = lib.attrsets.recursiveUpdate
 			(import ../config/util { inherit inputs hostname type; })
 			{
-				inherit inputs system rproxyBackends hostIps;
+				inherit inputs system hosts rproxyBackends;
 				theme = import (../config/themes + ("/" + theme) + ".nix");
 			};
 		modules = [

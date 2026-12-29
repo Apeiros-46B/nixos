@@ -9,9 +9,6 @@ rec {
 	name = "Apeiros";
 	home = "/home/${user}";
 
-	devUser = "dev";
-	devHome = "/home/${devUser}";
-
 	# TODO: put under a new "git" attrset
 	gitName = "Apeiros-46B";
 	gitEmail = "Apeiros-46B@users.noreply.github.com";
@@ -44,6 +41,6 @@ rec {
 
 		nix = if type == "desktop"
 			then "${cfg}/nixos"
-			else "${devHome}/nixos"; # see config/server/system/default.nix
+			else "/etc/nixos";
 	};
 }
