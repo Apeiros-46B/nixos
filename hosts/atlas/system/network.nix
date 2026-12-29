@@ -1,26 +1,13 @@
-{ lib, pkgs, globals, ... }:
+{ pkgs, ... }:
 
 {
-	users.users.${globals.user}.extraGroups = [
-		"networkmanager"
-	];
-
 	networking = {
 		# I only have one network card
 		usePredictableInterfaceNames = false;
-		useDHCP = lib.mkDefault true;
-		networkmanager = {
-			enable = true;
-			wifi = {
-				backend = "iwd";
-				scanRandMacAddress = false;
-				powersave = true;
-			};
-			insertNameservers = [
-				"1.1.1.1" # Cloudflare
-				"1.0.0.1" # Cloudflare
-				"8.8.8.8" # Google
-			];
+		networkmanager.wifi = {
+			backend = "iwd";
+			scanRandMacAddress = false;
+			powersave = true;
 		};
 	};
 

@@ -1,6 +1,8 @@
+{ ... }:
+
 {
-	sops = {
-		age.keyFile = "/root/.sops.age";
-		useSystemdActivation = true;
-	};
+	imports = [
+		./network.nix
+		./users.nix
+	];
 }
