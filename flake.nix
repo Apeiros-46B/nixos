@@ -3,8 +3,13 @@
 	inputs = {
 		nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 		chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+		sops-nix.url = "github:Mic92/sops-nix";
 		home-manager = {
 			url = "github:nix-community/home-manager";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+		colmena = {
+			url = "github:nix-community/colmena/v0.6.0";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 		nix-index-database = {
@@ -12,12 +17,11 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		sops-nix.url = "github:Mic92/sops-nix";
-		nixarr.url = "github:nix-media-server/nixarr";
-
-		treesitter.url = "github:tree-sitter/tree-sitter";
 		helium.url = "github:oxcl/nix-flake-helium-browser";
+		treesitter.url = "github:tree-sitter/tree-sitter";
 		nvim.url = "github:nix-community/neovim-nightly-overlay";
+		f2k.url = "github:fortuneteller2k/nixpkgs-f2k";
+
 		niri = {
 			url = "github:bugeats/niri-flake";
 			# first rev with on-xdg-activate window rule
@@ -26,9 +30,6 @@
 				flake = false;
 			};
 		};
-		f2k.url = "github:fortuneteller2k/nixpkgs-f2k";
-		st.url = "github:Apeiros-46B/st";
-
 		quickshell = {
 			url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
 			inputs.nixpkgs.follows = "nixpkgs";
@@ -39,9 +40,10 @@
 			inputs.quickshell.follows = "quickshell";
 		};
 
-		copyparty.url = "github:9001/copyparty";
-		septabee.url = "github:Ap6661/septabee-flake";
+		st.url = "github:Apeiros-46B/st";
 
+		nixarr.url = "github:nix-media-server/nixarr";
+		copyparty.url = "github:9001/copyparty";
 		shimmie2.url = "github:Apeiros-46B/shimmie2";
 		sidechain.url = "github:Apeiros-46B/sidechain";
 		tspmo.url = "github:Apeiros-46B/tspmo";

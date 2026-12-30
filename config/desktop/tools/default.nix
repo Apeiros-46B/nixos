@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, system, ... }:
 
 {
 	imports = [
@@ -8,5 +8,9 @@
 		./screencap.nix
 		./terminals.nix
 		./qmk.nix
+	];
+
+	environment.systemPackages = [
+		inputs.colmena.packages.${system}.colmena
 	];
 }

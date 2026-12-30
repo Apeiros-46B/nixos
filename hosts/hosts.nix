@@ -2,6 +2,7 @@
 	acropolis = {
 		type = "desktop";
 		theme = "everforest";
+		lanIp = "192.168.1.128";
 		tsIp = "100.91.81.53";
 		system = "x86_64-linux";
 		stateVersion = "24.05";

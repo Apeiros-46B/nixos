@@ -2,7 +2,7 @@
 
 {
 	imports = [
+		./deploy.nix
 		./network.nix
-		./users.nix
 	];
 }
