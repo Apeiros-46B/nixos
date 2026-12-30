@@ -9,6 +9,7 @@
 	};
 
 	services.openssh.settings.AllowUsers = [ "deploy" ];
+	nix.settings.extra-trusted-public-keys = [ keys.acropolis.colmenaSigning.raw ];
 
 	security.sudo.extraRules = [{
 		users = [ "deploy" ];

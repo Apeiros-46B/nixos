@@ -1,8 +1,21 @@
-{ config, inputs, globals, ... }:
+{ config, inputs, globals, lib, system, ... }:
 
 let
 	port = 9001;
 	domain = "tspmo.${globals.net.pubDomain}";
+	tspmoPkgs = import inputs.tspmo.inputs.nixpkgs { inherit system; };
+	# Correct the Bun cache hash for the locked tspmo source.
+	tspmoPackage = inputs.tspmo.packages.${system}.default.override {
+		pkgs = tspmoPkgs // {
+			stdenv = tspmoPkgs.stdenv // {
+				mkDerivation = attrs: tspmoPkgs.stdenv.mkDerivation (attrs // lib.optionalAttrs (
+					(attrs.outputHash or null) == "sha256-9Us6sjLiCOe0XRo6aorCOKZYTPZXOqiHP+DkeXDn0Qw="
+				) {
+					outputHash = "sha256-4UqBcqFepaPVdpmCd0Hm9DZuL2T9zxYHZnVdOZYZIxc=";
+				});
+			};
+		};
+	};
 in {
 	imports = [ inputs.tspmo.nixosModules.default ];
 
@@ -21,6 +34,7 @@ in {
 
 	services.tspmo = {
 		enable = true;
+		package = tspmoPackage;
 		secretsFile = config.sops.secrets.tspmo-secrets-json.path;
 		settings = {
 			boardPort = port;

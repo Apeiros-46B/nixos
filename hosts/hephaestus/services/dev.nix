@@ -5,7 +5,7 @@
 		isNormalUser = true;
 		homeMode = "0700";
 		hashedPassword = "!";
-		openssh.authorizedKeys.keys = [ keys.acropolis.dev-hephaestus.sshFrom ];
+		openssh.authorizedKeys.keys = [ keys.acropolis.hephaestus-dev.sshFrom ];
 	};
 
 	services.openssh.settings.AllowUsers = [ "dev" ];

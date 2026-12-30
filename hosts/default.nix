@@ -64,12 +64,11 @@ in {
 			nodeSpecialArgs = lib.mapAttrs (hostname: _: hostDefns.${hostname}.specialArgs) servers;
 		};
 		defaults = {
-			# Colmena evaluates modules directly. nixosSystem sets this for flake builds.
 			nixpkgs.flake.source = inputs.nixpkgs.outPath;
 			deployment = {
 				targetUser = "deploy";
 				privilegeEscalationCommand = [ "sudo" "-n" "-H" "--" ];
-				sshOptions = [ "-o" "IdentitiesOnly=yes" "-i" "%d/.ssh/colmena-deploy" ];
+				sshOptions = [ "-o" "IdentitiesOnly=yes" "-o" "IdentityFile=~/.ssh/colmena-deploy" ];
 				tags = [ "server" ];
 			};
 		};

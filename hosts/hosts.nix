@@ -10,9 +10,10 @@
 			ts = "100.91.81.53";
 		};
 		keys = {
-			bastion = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINgFgJiX9CsXqJUJ9p7jVVleKYaOIOTHkppjbuIR9pMf apeiros@acropolis";
+			colmenaSigning = "acropolis-colmena-1:sXbb70A1lxqG5m4uyGdDP/+Lja/vyKLGOzcrO+njHWc=";
 			deploy = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGLPVPahlSwsrx8T1HGp3K9AumcDiUM237oQQSCkpn4K apeiros@acropolis";
-			dev-hephaestus = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOy18F8kJaMUlT4GfxXHGQf07CqmedXdOtgGvcH6XZyV apeiros@acropolis";
+			bastion = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINgFgJiX9CsXqJUJ9p7jVVleKYaOIOTHkppjbuIR9pMf apeiros@acropolis";
+			hephaestus-dev = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOy18F8kJaMUlT4GfxXHGQf07CqmedXdOtgGvcH6XZyV apeiros@acropolis";
 		};
 	};
 
