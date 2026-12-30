@@ -1,10 +1,10 @@
-{ config, lib, globals, ... }:
+{ config, lib, globals, keys, ... }:
 
 {
 	imports = [ ./system ];
 
 	users.users.${globals.user}.openssh.authorizedKeys.keys = [
-		"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILGdoJrpdzW8cywlhTSHcgYwWu+IfniPwoNMdNdrYH45 apeiros@atlas"
+		keys.atlas.mnemosyne.sshFrom
 	];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

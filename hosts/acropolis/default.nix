@@ -3,7 +3,6 @@
 {
 	imports = [
 		inputs.chaotic.nixosModules.default
-		./binary_cache.nix
 	];
 
 	boot.kernelPackages = pkgs.linuxPackages_cachyos;

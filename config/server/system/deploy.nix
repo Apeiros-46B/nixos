@@ -1,18 +1,11 @@
-{ hosts, ... }:
+{ keys, ... }:
 
-let
-	deploySourceIPs = [
-		hosts.acropolis.lanIp
-		hosts.acropolis.tsIp
-	];
-in {
+{
 	users.users.deploy = {
 		isNormalUser = true;
 		homeMode = "0700";
 		hashedPassword = "!";
-		openssh.authorizedKeys.keys = [
-			"restrict,from=\"${builtins.concatStringsSep "," deploySourceIPs}\" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGLPVPahlSwsrx8T1HGp3K9AumcDiUM237oQQSCkpn4K apeiros@acropolis"
-		];
+		openssh.authorizedKeys.keys = [ keys.acropolis.deploy.sshRestrictFrom ];
 	};
 
 	services.openssh.settings.AllowUsers = [ "deploy" ];

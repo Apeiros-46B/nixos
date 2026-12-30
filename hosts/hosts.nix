@@ -2,48 +2,80 @@
 	acropolis = {
 		type = "desktop";
 		theme = "everforest";
-		lanIp = "192.168.1.128";
-		tsIp = "100.91.81.53";
 		system = "x86_64-linux";
 		stateVersion = "24.05";
+
+		ip = {
+			lan = "192.168.1.128";
+			ts = "100.91.81.53";
+		};
+		keys = {
+			bastion = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINgFgJiX9CsXqJUJ9p7jVVleKYaOIOTHkppjbuIR9pMf apeiros@acropolis";
+			deploy = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGLPVPahlSwsrx8T1HGp3K9AumcDiUM237oQQSCkpn4K apeiros@acropolis";
+			dev-hephaestus = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOy18F8kJaMUlT4GfxXHGQf07CqmedXdOtgGvcH6XZyV apeiros@acropolis";
+		};
 	};
+
 	atlas = {
 		type = "desktop";
 		theme = "elysium";
-		tsIp = "100.75.158.42";
 		system = "x86_64-linux";
 		stateVersion = "23.11";
+
+		ip.ts = "100.75.158.42";
+		keys = {
+			bastion = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDJZmaaN5kFV74MHGGroN+hRqxMzmypm7iKz3njTkMCj apeiros@atlas";
+			hephaestus = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHY+g0UiazFcLuP3SECx+U5PsIAJZ9Oa7EducKHOkqdV apeiros@atlas";
+			mnemosyne = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILGdoJrpdzW8cywlhTSHcgYwWu+IfniPwoNMdNdrYH45 apeiros@atlas";
+			talos = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKsoEzIJmxTKd+VW7EzDzlicSyqwZAe3zDZeWawPQomW apeiros@atlas";
+		};
 	};
+
 	bastion = {
 		type = "server";
 		theme = "everforest";
-		lanIp = "192.168.1.64"; # TODO: temporary, will be taken offline soon
-		tsIp = "100.116.217.40";
 		system = "x86_64-linux";
 		stateVersion = "24.05";
+
+		ip = {
+			lan = "192.168.1.64"; # TODO: temporary, will be taken offline soon
+			ts = "100.116.217.40";
+		};
 	};
+
 	hephaestus = {
 		type = "server";
 		theme = "everforest";
-		lanIp = "192.168.1.64"; # TODO: will be replacing bastion
-		tsIp = "100.70.85.79";
 		system = "x86_64-linux";
 		stateVersion = "26.11";
+
+		ip = {
+			lan = "192.168.1.64"; # TODO: will be replacing bastion
+			ts = "100.70.85.79";
+		};
 	};
+
 	talos = {
 		type = "server";
 		theme = "everforest";
-		lanIp = "192.168.1.72";
-		tsIp = "100.79.216.18";
 		system = "x86_64-linux";
 		stateVersion = "26.11";
+
+		ip = {
+			lan = "192.168.1.72";
+			ts = "100.79.216.18";
+		};
 	};
+
 	mnemosyne = {
 		type = "server";
 		theme = "elysium";
-		lanIp = "192.168.1.80";
-		tsIp = "100.107.77.23";
 		system = "x86_64-linux";
 		stateVersion = "26.11";
+
+		ip = {
+			lan = "192.168.1.80";
+			ts = "100.107.77.23";
+		};
 	};
 }

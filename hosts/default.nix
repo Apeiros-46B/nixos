@@ -5,8 +5,23 @@ let
 
 	hosts = import ./hosts.nix;
 	servers = lib.filterAttrs (_: host: host.type == "server") hosts;
-	hostDefinitions = lib.mapAttrs mkHost hosts;
-	nixosConfigurations = lib.mapAttrs (_: lib.nixosSystem) hostDefinitions;
+	hostDefns = lib.mapAttrs mkHost hosts;
+
+	keys = lib.mapAttrs (hostname: host:
+		let ips = lib.filter (ip: ip != null) [ (host.ip.lan or null) (host.ip.ts or null) ];
+		in lib.mapAttrs (name: key:
+			let sshFrom =
+				if ips == [] then throw "key ${hostname}.${name} needs source IP for restriction"
+				else "from=\"${lib.concatStringsSep "," ips}\" ${key}";
+			in {
+				raw = key;
+				inherit sshFrom;
+				sshRestrictFrom = "restrict,${sshFrom}";
+			}
+		) (host.keys or {})
+	) hosts;
+
+	nixosConfigurations = lib.mapAttrs (_: lib.nixosSystem) hostDefns;
 	homeConfigurations = lib.mapAttrs (_: v: v.config.hm.home) nixosConfigurations;
 	colmenaSystem = hosts.acropolis.system;
 
@@ -21,7 +36,7 @@ let
 		specialArgs = lib.attrsets.recursiveUpdate
 			(import ../config/util { inherit inputs hostname type; })
 			{
-				inherit inputs system hosts rproxyBackends;
+				inherit inputs system hosts keys rproxyBackends;
 				theme = import (../config/themes + ("/" + theme) + ".nix");
 			};
 		modules = [
@@ -46,7 +61,7 @@ in {
 				overlays = [];
 			}) // { inherit lib; };
 			allowApplyAll = false;
-			nodeSpecialArgs = lib.mapAttrs (hostname: _: hostDefinitions.${hostname}.specialArgs) servers;
+			nodeSpecialArgs = lib.mapAttrs (hostname: _: hostDefns.${hostname}.specialArgs) servers;
 		};
 		defaults = {
 			# Colmena evaluates modules directly. nixosSystem sets this for flake builds.
@@ -59,7 +74,7 @@ in {
 			};
 		};
 	} // lib.mapAttrs (hostname: host: {
-		imports = hostDefinitions.${hostname}.modules;
-		deployment.targetHost = host.tsIp;
+		imports = hostDefns.${hostname}.modules;
+		deployment.targetHost = host.ip.ts;
 	}) servers);
 }

@@ -1,5 +1,5 @@
 # this is not technically a bastion host but who cares it sounds cool
-{ lib, globals, ... }:
+{ lib, globals, keys, ... }:
 
 {
 	imports = [
@@ -8,8 +8,8 @@
 	];
 
 	users.users.${globals.user}.openssh.authorizedKeys.keys = [
-		"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDJZmaaN5kFV74MHGGroN+hRqxMzmypm7iKz3njTkMCj apeiros@atlas"
-		"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINgFgJiX9CsXqJUJ9p7jVVleKYaOIOTHkppjbuIR9pMf apeiros@acropolis"
+		keys.atlas.bastion.sshFrom
+		keys.acropolis.bastion.sshFrom
 		"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL4v3e2QzbE7YIzRT1+jmldGlo1Lh94dl0DvlgCYLZfv apeiros@parthenon"
 	];
 

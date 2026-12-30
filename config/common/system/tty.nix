@@ -25,7 +25,7 @@ let
 	});
 in {
 	console = {
-		font = "eurlatgr";
+		font = lib.mkDefault "eurlatgr";
 		useXkbConfig = true;
 	};
 
