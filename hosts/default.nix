@@ -66,6 +66,7 @@ in {
 		defaults = {
 			nixpkgs.flake.source = inputs.nixpkgs.outPath;
 			deployment = {
+				buildOnTarget = true;
 				targetUser = "deploy";
 				privilegeEscalationCommand = [ "sudo" "-n" "-H" "--" ];
 				sshOptions = [ "-o" "IdentitiesOnly=yes" "-o" "IdentityFile=~/.ssh/colmena-deploy" ];

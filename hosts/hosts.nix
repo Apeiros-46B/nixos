@@ -42,6 +42,7 @@
 			lan = "192.168.1.64"; # TODO: temporary, will be taken offline soon
 			ts = "100.116.217.40";
 		};
+		keys.nixCache = "bastion-cache:fi1w71MCqr5RqKN2w1En01BFxaF20rJ1MvxDRTPAAzw=";
 	};
 
 	hephaestus = {
