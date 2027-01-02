@@ -1,9 +1,13 @@
-{ config, lib, globals, keys, ... }:
+{ config, lib, globals, hosts, keys, ... }:
 
 {
-	imports = [ ./system ];
+	imports = [
+		./services
+		./system
+	];
 
 	users.users.${globals.user}.openssh.authorizedKeys.keys = [
+		keys.acropolis.mnemosyne.sshFrom
 		keys.atlas.mnemosyne.sshFrom
 	];
 

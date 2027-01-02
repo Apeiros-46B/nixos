@@ -1,0 +1,62 @@
+{ globals, ... }:
+
+let
+	pubPort = 2282;
+	privPort = 2283;
+	apiMetricsPort = 2284;
+	usrvMetricsPort = 2285;
+	pubDomain = "pic.${globals.net.pubDomain}";
+	tsDomain = "pic.${globals.net.tsDomain}";
+	immichDir = "/mnt/pic";
+in {
+	systemd.tmpfiles.settings."10-nas-immich".${immichDir}.d = {
+		user = "immich";
+		group = "immich";
+		mode = "0700"; # immich resets it to 0700 anyways
+	};
+
+	systemd.services.immich-server.unitConfig.RequiresMountsFor = [
+		immichDir
+		"${immichDir}/thumbs"
+		"/mnt/nas" # /mnt/nas/private/photos. TODO: move external libraries elsewhere
+	];
+
+	my.services.rproxy.routes = {
+		${pubDomain} = {
+			port = pubPort;
+			public = true;
+		};
+		${tsDomain}.port = privPort;
+	};
+
+	sops.secrets.immich-env = {
+		sopsFile = ./Secrets.yaml;
+		owner = "immich";
+		group = "immich";
+		mode = "0400";
+	};
+
+	services.immich = {
+		enable = true;
+		host = "0.0.0.0";
+		port = privPort;
+		openFirewall = true;
+		mediaLocation = immichDir;
+		settings = {
+			server.externalDomain = "https://${pubDomain}"; # public proxy
+			newVersionCheck.enabled = false;
+		};
+		environment = {
+			IMMICH_TELEMETRY_INCLUDE = "all";
+			IMMICH_API_METRICS_PORT = toString apiMetricsPort;
+			IMMICH_MICROSERVICES_METRICS_PORT = toString usrvMetricsPort;
+		};
+	};
+
+	services.immich-public-proxy = {
+		enable = true;
+		port = pubPort;
+		openFirewall = true;
+		immichUrl = "http://127.0.0.1:${toString privPort}";
+	};
+}

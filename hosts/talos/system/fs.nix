@@ -21,6 +21,9 @@
 		"/var"  = { device = "talos/var";  fsType = "zfs"; };
 		"/home" = { device = "talos/home"; fsType = "zfs"; };
 
+		"/mnt/notes" = { device = "talos/notes"; fsType = "zfs"; };
+		"/mnt/booru" = { device = "talos/booru"; fsType = "zfs"; };
+
 		"/boot" = {
 			device = "/dev/disk/by-uuid/5D0D-050F";
 			fsType = "vfat";

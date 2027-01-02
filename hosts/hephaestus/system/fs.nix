@@ -16,10 +16,22 @@
 	};
 
 	fileSystems = {
+		# SSD
 		"/"     = { device = "hephaestus/root"; fsType = "zfs"; };
 		"/nix"  = { device = "hephaestus/nix";  fsType = "zfs"; };
 		"/var"  = { device = "hephaestus/var";  fsType = "zfs"; };
 		"/home" = { device = "hephaestus/home"; fsType = "zfs"; };
+
+		# HDD
+		"/mnt/pic" = { device = "hephaestus-data/pic"; fsType = "zfs"; };
+		"/mnt/nas" = { device = "hephaestus-data/nas"; fsType = "zfs"; };
+
+		# SSD
+		"/mnt/pic/thumbs" = {
+			device = "hephaestus/immich-thumbs";
+			fsType = "zfs";
+			depends = [ "/mnt/pic" ];
+		};
 
 		"/boot" = {
 			device = "/dev/disk/by-uuid/15E6-63F0";

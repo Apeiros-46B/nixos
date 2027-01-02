@@ -293,7 +293,7 @@
 			(plain "blur" [
 				(leaf "passes" 3)
 				(leaf "offset" 8.0)
-				(leaf "noise" 0.5)
+				(leaf "noise" (if theme.dark then 0.15 else 0.5))
 			])
 			(plain "window-rule" [
 				(leaf "match" { is-active = false; })

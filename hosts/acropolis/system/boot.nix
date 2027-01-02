@@ -18,4 +18,26 @@
 	};
 
 	powerManagement.cpuFreqGovernor = "performance";
+
+	environment.systemPackages = [
+		(pkgs.writeShellApplication {
+			name = "reboot_to_windows";
+			runtimeInputs = [ pkgs.efibootmgr pkgs.gnused pkgs.systemd ];
+			text = ''
+				if (( EUID != 0 )); then
+					echo 'not root' >&2
+					exit 1
+				fi
+
+				windows_entry=$(efibootmgr | sed -nE 's/^Boot([[:xdigit:]]{4})\*[[:blank:]]+Windows Boot Manager(\t.*)?$/\1/p')
+				if [[ ! $windows_entry =~ ^[[:xdigit:]]{4}$ ]]; then
+					echo 'more than one Windows Boot Manager' >&2
+					exit 1
+				fi
+
+				efibootmgr --quiet --bootnext "$windows_entry"
+				SYSTEMCTL_SKIP_AUTO_KEXEC=1 SYSTEMCTL_SKIP_AUTO_SOFT_REBOOT=1 systemctl reboot
+			'';
+		})
+	];
 }

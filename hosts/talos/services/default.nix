@@ -2,6 +2,8 @@
 
 {
 	imports = [
+		./backend
 		./network
+		./org
 	];
 }

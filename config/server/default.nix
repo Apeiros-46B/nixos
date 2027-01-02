@@ -1,12 +1,16 @@
-{ globals, hosts, keys, lib, ... }:
+{ globals, hosts, lib, ... }:
 
 {
 	imports = [
+		./services
 		./system
 	];
 
-	nix.settings = lib.mkIf (globals.hostname != "bastion") {
-		extra-substituters = [ "http://${hosts.bastion.ip.ts}:10000" ];
-		extra-trusted-public-keys = [ keys.bastion.nixCache.raw ];
+	# hephaestus nix cache
+	nix.settings = lib.mkIf (globals.hostname != "hephaestus") {
+		extra-substituters = [ "http://${hosts.hephaestus.ip.ts}:10000" ];
+		extra-trusted-public-keys = [ "bastion-cache:fi1w71MCqr5RqKN2w1En01BFxaF20rJ1MvxDRTPAAzw=" ];
+		fallback = true;
+		connect-timeout = 3;
 	};
 }

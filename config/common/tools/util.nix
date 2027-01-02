@@ -7,6 +7,7 @@
 		tree
 		zip
 		unzip
+		pv
 
 		killall
 		btop
